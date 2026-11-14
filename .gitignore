@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Large data and model files
+*.h5
+*.keras
+*.pt
+*.pth
+*.pkl
+data/raw/
+data/processed/
