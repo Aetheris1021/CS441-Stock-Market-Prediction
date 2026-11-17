@@ -17,6 +17,7 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - [x] XGBoost with documented estimator count, depth, learning rate, subsampling, and regularization settings.
 - [x] Small regularized LSTM added as a controlled comparison; it does not show a stable advantage and is documented as such.
 - [x] Small regularized GRU added as a lightweight sequence-model comparison under the same split and feature setup.
+- [x] Equal-weight and validation-selected XGBoost/GRU probability blends tested as secondary ensemble analysis.
 - [ ] Final report must explain training procedure, hyperparameters, and model-selection policy.
 
 ## 3. Data — 40 points

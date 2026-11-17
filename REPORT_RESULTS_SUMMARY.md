@@ -31,6 +31,7 @@ Mean metrics across the three target stocks:
 | Validation | F1 technical | Small GRU | 0.6975 | 0.2521 | 0.4907 | 0.4863 |
 | Test | F1 technical | Small LSTM | 0.6980 | 0.2522 | 0.5182 | 0.5169 |
 | Test | F1 technical | Small GRU | 0.6906 | 0.2487 | 0.5242 | 0.5454 |
+| Test | F1 XGBoost + GRU equal blend | Ensemble | 0.6872 | 0.2471 | 0.5561 | 0.5647 |
 
 ## Interpretation
 
@@ -41,6 +42,7 @@ Mean metrics across the three target stocks:
 5. Adding market context or earnings does not consistently improve the models.
 6. The news ablation is not estimable yet: only 12 matched ticker-date rows are available in the current sparse GDELT sample.
 7. The small LSTM and GRU are unstable across stocks and splits. The GRU has the best current average sequence-model test log loss (0.6906), but this single comparison is not sufficient to establish a reliable advantage.
+8. The equal-weight XGBoost/GRU blend has the best current test log loss (0.6872), but its validation log loss (0.6961) remains worse than the constant baseline (about 0.6900). It should therefore be reported as exploratory rather than selected as a proven final model.
 
 ## Bootstrap conclusion
 
