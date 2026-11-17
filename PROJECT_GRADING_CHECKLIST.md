@@ -40,8 +40,11 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - [x] Feature ablations F1/F2/F3 are implemented.
 - [x] News F4 is implemented as a 62-row representative matched-date exploratory ablation, not as a full daily model.
 - [x] SEC official-event ablation is implemented separately from media news and earnings.
+- [x] Enhanced feature audit adds strict earnings timing, stock risk/volume features, and XLK/SOXX sector context.
+- [x] Enhanced feature ablation uses the same chronological split and does not replace the frozen primary results.
 - [x] Reliability summaries and validation reliability plot generated.
 - [x] Per-ticker test, volatility-regime, calibration, news-ablation, and SEC-ablation tables generated.
+- [x] Enhanced-feature ablation metrics and data-quality audit generated.
 - [x] Block-bootstrap loss differences against the constant baseline generated.
 - [ ] Add final tables/plots to the report and explain uncertainty without treating ticker-days as fully independent.
 - [ ] Freeze the final 2026 cutoff and document that all test labels were realized.
@@ -73,10 +76,17 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - `notebooks/06_logistic_and_boosted_trees.ipynb`
 - `notebooks/07_calibration_and_significance.ipynb`
 - `notebooks/08_lstm_baseline_comparison.ipynb`
+- `notebooks/09_ensemble_comparison.ipynb`
+- `notebooks/10_pooled_model_comparison.ipynb`
 - `notebooks/11_historical_news_and_sec_feasibility.ipynb`
-- `notebooks/13_cross_year_gdelt_analysis.ipynb`
-- `notebooks/16_news_matched_date_feature_table.ipynb`
-- `notebooks/18_news_ablation_exploratory.ipynb`
-- `notebooks/19_sec_event_ablation.ipynb`
-- `notebooks/20_final_model_audit.ipynb`
-- `notebooks/21_probability_calibration.ipynb`
+- `notebooks/12_cross_year_gdelt_analysis.ipynb`
+- `notebooks/13_gdelt_false_positive_review.ipynb`
+- `notebooks/14_sec_point_in_time_alignment.ipynb`
+- `notebooks/15_news_matched_date_feature_table.ipynb`
+- `notebooks/16_representative_gdelt_coverage.ipynb`
+- `notebooks/17_news_ablation_exploratory.ipynb`
+- `notebooks/18_sec_event_ablation.ipynb`
+- `notebooks/19_final_model_audit.ipynb`
+- `notebooks/20_probability_calibration.ipynb`
+- `notebooks/21_feature_enhancement.ipynb`
+- `notebooks/22_enhanced_feature_ablation.ipynb`

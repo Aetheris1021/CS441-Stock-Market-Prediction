@@ -59,6 +59,7 @@ These conclusions are conditional on the current feature definitions and fixed h
 - Validation-fitted Platt calibration improves MSFT and NVDA probability metrics but worsens AAPL, so raw XGBoost probabilities remain the primary result.
 - SEC official-event features do not improve all three tickers consistently and remain a secondary robustness ablation.
 - GDELT news is evaluated only on matched representative dates and is not treated as full-history news predictability.
+- Enhanced feature ablation: adding strict earnings alignment, gap/ATR/abnormal-volume/rolling-beta features, and XLK/SOXX sector context does not produce a consistent validation improvement. XGBoost changes from log loss 0.7004 to 0.7048 on validation and from 0.7066 to 0.7057 on test; therefore F3 remains the primary specification and the enhanced panel is a secondary robustness analysis.
 
 ## Remaining submission work
 
@@ -67,3 +68,4 @@ These conclusions are conditional on the current feature definitions and fixed h
 - Add final per-stock, regime, calibration, news, and SEC tables to the report.
 - Document group contributions, acknowledgements, code link, and data description.
 - Keep the final video human-created and within 5–6 minutes.
+- Explain why the enhanced feature set was tested but not promoted to the primary model, and include its validation/test comparison if space permits.
