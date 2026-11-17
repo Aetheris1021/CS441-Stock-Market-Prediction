@@ -2,22 +2,22 @@
 
 from __future__ import annotations
 
-import numpy as np
+from typing import Any, cast
+
 import pandas as pd
 
 
 def normalize_sessions(sessions: pd.Series | pd.Index) -> pd.DatetimeIndex:
     """Return sorted, unique, timezone-naive session dates."""
-    values = pd.to_datetime(sessions, errors="coerce")
-    if isinstance(values, pd.Series):
-        values = values.dropna()
-    else:
-        values = values[~pd.isna(values)]
-    return pd.DatetimeIndex(values).normalize().drop_duplicates().sort_values()
+    values = pd.DatetimeIndex(pd.to_datetime(sessions, errors="coerce"))
+    values = values.dropna()
+    if values.tz is not None:
+        values = values.tz_localize(None)
+    return values.normalize().drop_duplicates().sort_values()
 
 
 def map_to_next_trading_session(
-    dates: pd.Series,
+    dates: pd.Series | pd.Index | pd.Timestamp | str,
     sessions: pd.Series | pd.Index,
 ) -> pd.Series:
     """Map each candidate calendar date to the same or next available session.
@@ -26,10 +26,24 @@ def map_to_next_trading_session(
     calendar. Dates after the last available session are returned as NaT.
     """
     session_index = normalize_sessions(sessions)
-    candidate = pd.to_datetime(dates, errors="coerce").dt.normalize()
-    positions = session_index.searchsorted(candidate, side="left")
-    valid = positions < len(session_index)
-    result = pd.Series(pd.NaT, index=dates.index, dtype="datetime64[ns]")
-    if valid.any():
-        result.loc[valid] = session_index.take(positions[valid]).to_numpy()
+    parsed_dates = pd.to_datetime(dates, errors="coerce")
+    if isinstance(parsed_dates, pd.Timestamp):
+        candidate_index = pd.DatetimeIndex([parsed_dates])
+        result_index = pd.RangeIndex(1)
+    else:
+        candidate_index = pd.DatetimeIndex(cast(Any, parsed_dates))
+        result_index = dates.index if isinstance(dates, pd.Series) else pd.RangeIndex(len(candidate_index))
+    if candidate_index.tz is not None:
+        candidate_index = candidate_index.tz_localize(None)
+    candidate_index = candidate_index.normalize()
+    positions = session_index.searchsorted(candidate_index, side="left")
+    result = pd.Series(pd.NaT, index=result_index, dtype="datetime64[ns]")
+    valid_positions = [
+        index
+        for index, (is_missing, position) in enumerate(zip(candidate_index.isna(), positions))
+        if not bool(is_missing) and position < len(session_index)
+    ]
+    if valid_positions:
+        selected_positions = positions[valid_positions]
+        result.iloc[valid_positions] = session_index.take(selected_positions).to_numpy()
     return result

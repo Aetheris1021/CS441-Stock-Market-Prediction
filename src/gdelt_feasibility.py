@@ -7,13 +7,11 @@ Tone, and match-review tables. No network access is performed by this script.
 from __future__ import annotations
 
 import argparse
-import re
 import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 import pandas as pd
-
 
 GKG_COLUMNS = [
     "GKGRECORDID", "DATE", "SourceCollectionIdentifier", "SourceCommonName",
@@ -40,9 +38,10 @@ CLEAN_ENTITY_PATTERNS = {
 
 
 def normalize_url(value: object) -> str | None:
-    if pd.isna(value) or not str(value).strip():
+    text = "" if value is None else str(value).strip()
+    if not text or text.lower() in {"nan", "nat", "none"}:
         return None
-    parsed = urlsplit(str(value).strip())
+    parsed = urlsplit(text)
     return urlunsplit(
         (parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), parsed.query, "")
     )
