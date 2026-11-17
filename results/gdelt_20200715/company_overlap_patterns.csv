@@ -1,0 +1,7 @@
+match_pattern,rows
+none,8146
+MSFT,49
+AAPL,8
+AAPL+MSFT,4
+MSFT+NVDA,3
+NVDA,2

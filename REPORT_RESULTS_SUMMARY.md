@@ -40,7 +40,7 @@ Mean metrics across the three target stocks:
 3. Test performance is mixed by ticker and feature set. The best aggregate test result among the current tabular models is F1 XGBoost, with mean accuracy 0.5500 and mean log loss 0.6946, but this is not a statistically established improvement.
 4. The current results do not support a 65% accuracy claim.
 5. Adding market context or earnings does not consistently improve the models.
-6. The news ablation is not estimable yet: only 12 matched ticker-date rows are available in the current sparse GDELT sample.
+6. The representative-date GDELT news ablation contains 62 matched ticker-session rows across 21 dates from 2015–2025. It remains too sparse for a full daily news model.
 7. The small LSTM and GRU are unstable across stocks and splits. The GRU has the best current average sequence-model test log loss (0.6906), but this single comparison is not sufficient to establish a reliable advantage.
 8. The equal-weight XGBoost/GRU blend has the best current test log loss (0.6872), but its validation log loss (0.6961) remains worse than the constant baseline (about 0.6900). It should therefore be reported as exploratory rather than selected as a proven final model.
 
@@ -52,10 +52,18 @@ For the held-out test, all aggregate bootstrap intervals cross zero. The current
 
 These conclusions are conditional on the current feature definitions and fixed hyperparameters. They are not evidence that no model could ever perform better; they are evidence that the current models do not demonstrate a reliable advantage.
 
-## Remaining analysis
+## Additional completed robustness analyses
 
-- Include the small regularized LSTM comparison and explain its limited benefit because daily samples and news coverage are constrained.
-- Treat the LSTM as a comparison model rather than a preferred final approach; its current result does not justify selecting it.
-- Add final per-stock tables and reliability plots to the report.
+- Per-ticker test audit: XGBoost F1 test log loss is 0.6775 for AAPL, 0.7046 for MSFT, and 0.7015 for NVDA.
+- Volatility-regime audit: XGBoost test log loss is 0.6930 in the high-volatility regime and 0.6959 in the low-volatility regime; this difference is descriptive only.
+- Validation-fitted Platt calibration improves MSFT and NVDA probability metrics but worsens AAPL, so raw XGBoost probabilities remain the primary result.
+- SEC official-event features do not improve all three tickers consistently and remain a secondary robustness ablation.
+- GDELT news is evaluated only on matched representative dates and is not treated as full-history news predictability.
+
+## Remaining submission work
+
+- Include the small regularized LSTM and GRU comparisons and explain their limited benefit because daily samples and news coverage are constrained.
+- Treat the sequence models as comparison models rather than preferred final approaches.
+- Add final per-stock, regime, calibration, news, and SEC tables to the report.
 - Document group contributions, acknowledgements, code link, and data description.
 - Keep the final video human-created and within 5–6 minutes.

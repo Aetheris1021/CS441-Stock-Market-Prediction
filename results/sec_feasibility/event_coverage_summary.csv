@@ -1,0 +1,4 @@
+Ticker,all_recent_filings,event_form_filings,earliest_event_filing,latest_event_filing,missing_acceptance_timestamp
+AAPL,1003,147,2015-10-27,2026-11-09,0
+MSFT,1010,85,2020-09-21,2026-11-05,0
+NVDA,1002,86,2020-11-09,2026-11-17,0

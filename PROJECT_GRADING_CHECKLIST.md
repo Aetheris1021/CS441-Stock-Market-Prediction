@@ -25,18 +25,23 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - [x] Yahoo Finance market data collected for AAPL, MSFT, NVDA, SPY, QQQ, TLT, and ^VIX.
 - [x] Alpha Vantage earnings data collected and exported locally.
 - [x] GDELT GKG archives downloaded and cached for feasibility/sparse-date tests.
+- [x] SEC EDGAR submissions collected for point-in-time official-event feasibility and alignment.
 - [x] Labels constructed from adjusted closing prices and next trading sessions.
 - [x] URL normalization, duplicate control, company entity filtering, Tone parsing, and manual relevance review.
 - [x] Feature panel and provenance-oriented raw/processed files saved in the repository.
+- [x] Representative GDELT coverage expanded across 21 dates from 2015–2025; 2020 archive gaps are documented.
 - [ ] Final report must describe collection dates, coverage limits, and data links/descriptions.
 
 ## 4. Experiments and Analysis — 40 points
 
 - [x] Chronological train/validation/test split is frozen.
+- [x] Split consistency audit confirms models use the same validation/test date sets.
 - [x] Log loss, Brier score, accuracy, F1, and ROC-AUC are computed where defined.
 - [x] Feature ablations F1/F2/F3 are implemented.
-- [x] News F4 is explicitly marked infeasible for the current sparse matched-date sample.
+- [x] News F4 is implemented as a 62-row representative matched-date exploratory ablation, not as a full daily model.
+- [x] SEC official-event ablation is implemented separately from media news and earnings.
 - [x] Reliability summaries and validation reliability plot generated.
+- [x] Per-ticker test, volatility-regime, calibration, news-ablation, and SEC-ablation tables generated.
 - [x] Block-bootstrap loss differences against the constant baseline generated.
 - [ ] Add final tables/plots to the report and explain uncertainty without treating ticker-days as fully independent.
 - [ ] Freeze the final 2026 cutoff and document that all test labels were realized.
@@ -68,3 +73,10 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - `notebooks/06_logistic_and_boosted_trees.ipynb`
 - `notebooks/07_calibration_and_significance.ipynb`
 - `notebooks/08_lstm_baseline_comparison.ipynb`
+- `notebooks/11_historical_news_and_sec_feasibility.ipynb`
+- `notebooks/13_cross_year_gdelt_analysis.ipynb`
+- `notebooks/16_news_matched_date_feature_table.ipynb`
+- `notebooks/18_news_ablation_exploratory.ipynb`
+- `notebooks/19_sec_event_ablation.ipynb`
+- `notebooks/20_final_model_audit.ipynb`
+- `notebooks/21_probability_calibration.ipynb`

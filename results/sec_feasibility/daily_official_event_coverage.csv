@@ -1,0 +1,4 @@
+Ticker,sessions_with_events,total_events,first_session,last_session
+AAPL,116,147,2015-10-28,2026-11-10
+MSFT,61,85,2020-09-22,2026-11-05
+NVDA,70,85,2020-11-10,2026-11-12

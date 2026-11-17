@@ -59,6 +59,8 @@ def read_snapshots(input_dir: Path) -> pd.DataFrame:
                 names=GKG_COLUMNS,
                 header=None,
                 dtype=str,
+                encoding="utf-8",
+                encoding_errors="replace",
                 on_bad_lines="skip",
             )
         frame["Snapshot"] = timestamp
@@ -111,8 +113,14 @@ def write_results(frame: pd.DataFrame, output_dir: Path) -> None:
         .agg(
             occurrences=("DocumentIdentifier", "size"),
             exact_variants=("DocumentIdentifier", "nunique"),
-            snapshots=("Snapshot", lambda values: ";".join(sorted(set(values)))),
-            document_identifiers=("DocumentIdentifier", lambda values: " || ".join(sorted(set(values)))),
+            snapshots=(
+                "Snapshot",
+                lambda values: ";".join(sorted({str(value) for value in values.dropna()})),
+            ),
+            document_identifiers=(
+                "DocumentIdentifier",
+                lambda values: " || ".join(sorted({str(value) for value in values.dropna()})),
+            ),
         )
         .reset_index()
     )

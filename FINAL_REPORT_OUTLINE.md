@@ -27,7 +27,7 @@ Each model outputs `P(y(s,t)=1)` between 0 and 1. Inputs are causal features ava
 - Majority-class classifier.
 - Constant probability equal to the training positive prevalence.
 - Regularized Logistic Regression.
-- Gradient-boosted trees using `HistGradientBoostingClassifier`.
+- Gradient-boosted trees using XGBoost.
 - Small regularized one-layer LSTM with sequence length 20.
 
 ### Feature sets
@@ -35,7 +35,7 @@ Each model outputs `P(y(s,t)=1)` between 0 and 1. Inputs are causal features ava
 - F1: target-stock technical features.
 - F2: F1 plus SPY, QQQ, TLT, and VIX context.
 - F3: F2 plus point-in-time earnings events.
-- F4: F3 plus GDELT news aggregates, evaluated only where matched news dates are available.
+- F4: F3 plus GDELT news aggregates, evaluated only on representative matched dates as an exploratory ablation.
 
 ### Training and selection
 
@@ -61,7 +61,7 @@ The project downloads raw sources and constructs its own labels and evaluation r
 
 ### Coverage limitations
 
-Market data covers 2010-01-04 through 2026-11-17. Each target ticker has 4,245 trading rows and 4,244 realized labels. Earnings coverage contains 357 records across the three tickers. GDELT feasibility tests show sparse and uneven company coverage; the current news feature table contains only 12 matched ticker-date rows, so F4 is not treated as a reliable model comparison.
+Market data covers 2010-01-04 through 2026-11-17. Each target ticker has 4,245 trading rows and 4,244 realized labels. Earnings coverage contains 357 records across the three tickers. GDELT representative-date tests cover 21 dates from 2015–2025 and produce 62 matched ticker-session rows; coverage remains sparse and uneven, so F4 is exploratory rather than a full daily news model. SEC EDGAR is used separately as an official-event robustness source.
 
 ## 4. Experiments and Analysis
 
@@ -80,7 +80,9 @@ The current models do not show a stable improvement over the constant-probabilit
 | Small LSTM / F1 | 0.6956 | 0.4985 | 0.4999 |
 | Constant training prevalence | 0.6942 | 0.5015 | not applicable |
 
-The best individual ticker result is AAPL with F3 gradient-boosted trees, with test log loss 0.6857 and accuracy 0.5500. This is not sufficient evidence of a general advantage.
+The best individual ticker result among the primary per-ticker XGBoost models is AAPL with F1 XGBoost, with test log loss about 0.6775 and accuracy about 0.5727. This is not sufficient evidence of a general advantage.
+
+Additional analyses include per-ticker results, volatility-regime summaries, validation-fitted probability calibration, a matched-date GDELT news ablation, and a SEC official-event robustness ablation. These analyses do not establish a reliable predictive edge.
 
 ### Statistical analysis
 

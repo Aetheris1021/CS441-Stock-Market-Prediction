@@ -1,0 +1,25 @@
+Feature Set,Model,Ticker,Split,Rows,log_loss,brier_score,accuracy,f1,roc_auc
+F3_technical_market_earnings,logistic_regression,AAPL,validation,2,0.40029420668122523,0.13559707199542181,0.5,0.6666666666666666,
+F3_technical_market_earnings,logistic_regression,AAPL,test,1,1.0986763146390794,0.4444728999760519,0.0,0.0,
+F3_technical_market_earnings,xgboost,AAPL,validation,2,0.3136647939682007,0.08101401478052139,1.0,1.0,
+F3_technical_market_earnings,xgboost,AAPL,test,1,1.566631555557251,0.6260810494422913,0.0,0.0,
+F3_technical_market_earnings,logistic_regression,MSFT,validation,2,0.5650350763499963,0.20729808459163723,0.5,0.6666666666666666,1.0
+F3_technical_market_earnings,logistic_regression,MSFT,test,2,1.4175809862466229,0.5704324588560492,0.0,0.0,
+F3_technical_market_earnings,xgboost,MSFT,validation,2,0.8431626558303833,0.31764480471611023,0.5,0.6666666666666666,1.0
+F3_technical_market_earnings,xgboost,MSFT,test,2,1.7535510063171387,0.679335355758667,0.0,0.0,
+F3_technical_market_earnings,logistic_regression,NVDA,validation,2,1.4629522354025397,0.562914332669517,0.0,0.0,
+F3_technical_market_earnings,logistic_regression,NVDA,test,2,0.3033030342088534,0.07436087424298149,1.0,1.0,1.0
+F3_technical_market_earnings,xgboost,NVDA,validation,2,1.378610610961914,0.5562714338302612,0.0,0.0,
+F3_technical_market_earnings,xgboost,NVDA,test,2,0.6163057088851929,0.21401216089725494,0.5,0.6666666666666666,1.0
+F4_add_news,logistic_regression,AAPL,validation,2,0.6096026084942726,0.23001797402320917,0.5,0.6666666666666666,
+F4_add_news,logistic_regression,AAPL,test,1,1.023238178709016,0.41033100382598586,0.0,0.0,
+F4_add_news,xgboost,AAPL,validation,2,0.37976735830307007,0.10792309045791626,1.0,1.0,
+F4_add_news,xgboost,AAPL,test,1,1.541907787322998,0.6178392171859741,0.0,0.0,
+F4_add_news,logistic_regression,MSFT,validation,2,1.096845682746852,0.38853760075961224,0.5,0.6666666666666666,0.0
+F4_add_news,logistic_regression,MSFT,test,2,1.4153344367082337,0.5301761547196724,0.0,0.0,
+F4_add_news,xgboost,MSFT,validation,2,1.0532368421554565,0.3792192339897156,0.5,0.6666666666666666,0.0
+F4_add_news,xgboost,MSFT,test,2,1.5076031684875488,0.5882242918014526,0.0,0.0,
+F4_add_news,logistic_regression,NVDA,validation,2,1.6235099717156225,0.6129321539594746,0.0,0.0,
+F4_add_news,logistic_regression,NVDA,test,2,0.5750905711745814,0.2189437267209251,0.5,0.6666666666666666,1.0
+F4_add_news,xgboost,NVDA,validation,2,1.3631269931793213,0.5490089654922485,0.0,0.0,
+F4_add_news,xgboost,NVDA,test,2,0.6537724733352661,0.2313605099916458,0.5,0.6666666666666666,1.0
