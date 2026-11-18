@@ -5,7 +5,7 @@ This project is a proof-of-concept machine-learning application for estimating t
 ## Project layout
 
 - `notebooks/`: reproducible data, feature, model, news, SEC, and robustness analyses. See [`notebooks/README.md`](notebooks/README.md).
-- `src/`: reusable GDELT, SEC EDGAR, trading-calendar, and signal-diagnostic utilities.
+- `src/`: reusable GDELT, SEC EDGAR, trading-calendar, purged-split, model-regeneration, and signal-diagnostic utilities.
 - `results/report/`: report-ready tables.
 - `results/`: intermediate model, news, SEC, calibration, and audit outputs.
 - `data/raw/` and `data/processed/`: locally collected/generated data; excluded from Git because of size and credentials/privacy concerns.
@@ -24,6 +24,7 @@ This project is a proof-of-concept machine-learning application for estimating t
 - Targets: AAPL, MSFT, NVDA.
 - Label: next-session adjusted-close direction.
 - Train: 2010–2023; validation: 2024–2025; held-out test: 2026-01-01 through 2026-11-16.
+- Labels that resolve beyond a train/validation cutoff are excluded from that split; see `results/final_audit/split_boundary_purge.csv`.
 - Primary metric: log loss; secondary metrics include Brier score, accuracy, F1, ROC-AUC, and calibration.
 - The primary comparison includes a prevalence baseline, Logistic Regression, XGBoost, and small LSTM/GRU sequence models.
 

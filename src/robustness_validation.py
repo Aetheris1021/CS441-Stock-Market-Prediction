@@ -13,6 +13,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import Pipeline
 
+from evaluation_splits import assign_chronological_splits, read_session_dates
 from signal_diagnostics import (
     EARNINGS_FEATURES,
     TARGET_TICKERS,
@@ -102,6 +103,7 @@ def run_walk_forward_validation(
             ].copy()
             validation = ticker_panel[
                 ticker_panel["Date"].between(validation_start, validation_end)
+                & ticker_panel["label_realization_date"].le(validation_end)
             ].copy()
             if train.empty or validation.empty:
                 raise ValueError(f"Empty data in fold {fold} for {ticker}.")
@@ -299,6 +301,7 @@ def run_validation_reproduction_audit(
     )
     panel = panel.dropna(subset=["target_up_next_session"]).copy()
     panel["target_up_next_session"] = panel["target_up_next_session"].astype(int)
+    panel = assign_chronological_splits(panel, read_session_dates(project_root))
     feature_sets = _feature_sets(panel)
 
     saved = pd.read_csv(
@@ -311,15 +314,11 @@ def run_validation_reproduction_audit(
         & saved["Model"].isin(["logistic_regression", "xgboost"])
     ].copy()
 
-    train_end = pd.Timestamp("2023-12-31")
-    validation = (pd.Timestamp("2024-01-01"), pd.Timestamp("2025-12-31"))
     current_frames: list[pd.DataFrame] = []
     for ticker in TARGET_TICKERS:
         ticker_panel = panel[panel["Ticker"].eq(ticker)]
-        train = ticker_panel[ticker_panel["Date"].le(train_end)]
-        current_validation = ticker_panel[
-            ticker_panel["Date"].between(*validation)
-        ]
+        train = ticker_panel[ticker_panel["split"].eq("train")]
+        current_validation = ticker_panel[ticker_panel["split"].eq("validation")]
         for feature_set, columns in feature_sets.items():
             for model_name, factory in (
                 ("logistic_regression", make_logistic),
@@ -432,6 +431,7 @@ def run_xgboost_repeatability_audit(
     )
     panel = panel.dropna(subset=["target_up_next_session"]).copy()
     panel["target_up_next_session"] = panel["target_up_next_session"].astype(int)
+    panel = assign_chronological_splits(panel, read_session_dates(project_root))
     feature_sets = _feature_sets(panel)
 
     saved = pd.read_csv(
@@ -443,17 +443,14 @@ def run_xgboost_repeatability_audit(
         saved["Model"].eq("xgboost") & saved["Feature Set"].isin(feature_sets)
     ].copy()
 
-    train_end = pd.Timestamp("2023-12-31")
-    validation_start = pd.Timestamp("2024-01-01")
-    validation_end = pd.Timestamp("2025-12-31")
     rows: list[dict[str, object]] = []
     first_run_predictions: list[pd.DataFrame] = []
     for feature_set, columns in feature_sets.items():
         for ticker in TARGET_TICKERS:
             ticker_panel = panel[panel["Ticker"].eq(ticker)]
-            train = ticker_panel[ticker_panel["Date"].le(train_end)]
+            train = ticker_panel[ticker_panel["split"].eq("train")]
             validation = ticker_panel[
-                ticker_panel["Date"].between(validation_start, validation_end)
+                ticker_panel["split"].eq("validation")
             ].sort_values("Date")
             archived = saved[
                 saved["Ticker"].eq(ticker)
@@ -550,10 +547,10 @@ def run_xgboost_repeatability_audit(
             (project_root / "data" / "processed" / "feature_panel.csv").read_bytes()
         ).hexdigest(),
         "model_parameters": model.named_steps["model"].get_params(),
-        "training_rows_date_cutoff": train_end.date().isoformat(),
+        "training_rows_date_cutoff": pd.Timestamp("2023-12-31").date().isoformat(),
         "validation_date_range": [
-            validation_start.date().isoformat(),
-            validation_end.date().isoformat(),
+            pd.Timestamp("2024-01-01").date().isoformat(),
+            pd.Timestamp("2025-12-31").date().isoformat(),
         ],
         "repetitions_per_ticker_feature_set": repetitions,
         "ticker_count": len(TARGET_TICKERS),

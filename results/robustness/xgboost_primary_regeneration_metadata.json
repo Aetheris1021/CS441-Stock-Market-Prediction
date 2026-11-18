@@ -114,9 +114,10 @@
       "earnings_surprise_pct"
     ]
   },
-  "train_end_inclusive": "2023-12-31",
+  "train_end_inclusive": "2023-12-31; labels must be realized by this date",
   "validation_start": "2024-01-01",
-  "validation_end_inclusive": "2025-12-31",
+  "validation_end_inclusive": "2025-12-31; labels must be realized by this date",
+  "boundary_purged_rows": 6,
   "test_start": "2026-01-01",
   "test_end_inclusive": "2026-11-16",
   "feature_panel_sha256": "67393c5a708c5841be5866dfcabf4abc0eb1dd5d3ea2ae18c6830b8af435b667",

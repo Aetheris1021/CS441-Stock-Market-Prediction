@@ -1,0 +1,7 @@
+Ticker,Date,split_before_purge,label_realization_date,split_boundary_purge_reason
+AAPL,2023-12-29,train,2024-01-02,next-session label realized after train cutoff
+AAPL,2025-12-31,validation,2026-01-02,next-session label realized after validation cutoff
+MSFT,2023-12-29,train,2024-01-02,next-session label realized after train cutoff
+MSFT,2025-12-31,validation,2026-01-02,next-session label realized after validation cutoff
+NVDA,2023-12-29,train,2024-01-02,next-session label realized after train cutoff
+NVDA,2025-12-31,validation,2026-01-02,next-session label realized after validation cutoff

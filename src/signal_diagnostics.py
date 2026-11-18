@@ -19,6 +19,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 
+from evaluation_splits import assign_chronological_splits, read_session_dates
+
 TARGET_TICKERS = ["AAPL", "MSFT", "NVDA"]
 TRAIN_END = pd.Timestamp("2023-12-31")
 VALIDATION_END = pd.Timestamp("2025-12-31")
@@ -58,8 +60,7 @@ def load_panel(project_root: Path) -> pd.DataFrame:
         project_root / "data" / "processed" / "feature_panel.csv", parse_dates=["Date"]
     )
     panel = panel[panel["Ticker"].isin(TARGET_TICKERS)].copy()
-    panel["split"] = panel["Date"].map(assign_split)
-    return panel
+    return assign_chronological_splits(panel, read_session_dates(project_root))
 
 
 def f3_columns(panel: pd.DataFrame) -> list[str]:
@@ -336,6 +337,7 @@ def run_horizon_comparison(
     source = panel.sort_values(["Ticker", "Date"]).copy()
     for horizon in [1, 3, 5]:
         future_close = source.groupby("Ticker")["adjusted_close"].shift(-horizon)
+        label_end_date = source.groupby("Ticker")["Date"].shift(-horizon)
         observed = future_close.notna() & source["adjusted_close"].notna()
         source[f"target_h{horizon}"] = future_close.gt(source["adjusted_close"]).where(
             observed
@@ -344,6 +346,15 @@ def run_horizon_comparison(
         horizon_data = horizon_data.dropna(subset=[f"target_h{horizon}"])
         horizon_data["target"] = horizon_data[f"target_h{horizon}"].astype(int)
         horizon_data["horizon_split"] = horizon_data["Date"].map(assign_split)
+        train_crossing = horizon_data["horizon_split"].eq("train") & label_end_date.loc[
+            horizon_data.index
+        ].gt(TRAIN_END)
+        validation_crossing = horizon_data["horizon_split"].eq(
+            "validation"
+        ) & label_end_date.loc[horizon_data.index].gt(VALIDATION_END)
+        horizon_data.loc[train_crossing | validation_crossing, "horizon_split"] = (
+            "purged"
+        )
         for ticker in TARGET_TICKERS:
             ticker_data = horizon_data[
                 (horizon_data["Ticker"].eq(ticker))

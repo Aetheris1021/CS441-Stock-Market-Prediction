@@ -20,11 +20,10 @@ from sklearn.metrics import (
 )
 from sklearn.pipeline import Pipeline
 
+from evaluation_splits import assign_chronological_splits, read_session_dates
 from robustness_validation import _feature_sets
 from signal_diagnostics import (
     TARGET_TICKERS,
-    TRAIN_END,
-    VALIDATION_END,
     make_logistic,
     make_xgb,
 )
@@ -77,11 +76,7 @@ def regenerate_primary_models(project_root: Path) -> dict[str, pd.DataFrame]:
     panel = panel[panel["Ticker"].isin(TARGET_TICKERS)].copy()
     panel = panel.dropna(subset=["target_up_next_session"])
     panel["target_up_next_session"] = panel["target_up_next_session"].astype(int)
-    panel["split"] = np.select(
-        [panel["Date"].le(TRAIN_END), panel["Date"].le(VALIDATION_END)],
-        ["train", "validation"],
-        default="test",
-    )
+    panel = assign_chronological_splits(panel, read_session_dates(project_root))
     panel = panel[panel["Date"].le(pd.Timestamp("2026-11-16"))].copy()
     features = _feature_sets(panel)
 
@@ -140,6 +135,18 @@ def regenerate_primary_models(project_root: Path) -> dict[str, pd.DataFrame]:
     analysis_dir = results_dir / "analysis"
     audit_dir = results_dir / "robustness"
     audit_dir.mkdir(parents=True, exist_ok=True)
+    split_audit_dir = results_dir / "final_audit"
+    split_audit_dir.mkdir(parents=True, exist_ok=True)
+    panel.loc[
+        panel["split_boundary_purged"],
+        [
+            "Ticker",
+            "Date",
+            "split_before_purge",
+            "label_realization_date",
+            "split_boundary_purge_reason",
+        ],
+    ].to_csv(split_audit_dir / "split_boundary_purge.csv", index=False)
     prediction_path = analysis_dir / "model_predictions.csv"
     old_predictions = pd.read_csv(prediction_path, parse_dates=["Date"])
     old_xgb = old_predictions[old_predictions["Model"].eq("xgboost")].copy()
@@ -155,10 +162,24 @@ def regenerate_primary_models(project_root: Path) -> dict[str, pd.DataFrame]:
     )
     replaced_models = ["logistic_regression", "xgboost"]
     combined = pd.concat(
-        [old_predictions[~old_predictions["Model"].isin(replaced_models)], new_predictions],
+        [
+            old_predictions[~old_predictions["Model"].isin(replaced_models)],
+            new_predictions,
+        ],
         ignore_index=True,
     ).sort_values(["Date", "Ticker", "Feature Set", "Model"])
+    prevalence_by_ticker = {
+        ticker: float(
+            panel.loc[
+                panel["Ticker"].eq(ticker) & panel["split"].eq("train"),
+                "target_up_next_session",
+            ].mean()
+        )
+        for ticker in TARGET_TICKERS
+    }
+    combined["baseline_probability"] = combined["Ticker"].map(prevalence_by_ticker)
     combined.to_csv(prediction_path, index=False)
+    _refresh_baseline_outputs(panel, results_dir)
 
     metric_path = results_dir / "models/logistic_boosted_tree_metrics.csv"
     model_metrics = pd.read_csv(metric_path)
@@ -300,9 +321,10 @@ def regenerate_primary_models(project_root: Path) -> dict[str, pd.DataFrame]:
             "verbosity": 0,
         },
         "feature_sets": {name: columns for name, columns in features.items()},
-        "train_end_inclusive": "2023-12-31",
+        "train_end_inclusive": "2023-12-31; labels must be realized by this date",
         "validation_start": "2024-01-01",
-        "validation_end_inclusive": "2025-12-31",
+        "validation_end_inclusive": "2025-12-31; labels must be realized by this date",
+        "boundary_purged_rows": int(panel["split_boundary_purged"].sum()),
         "test_start": "2026-01-01",
         "test_end_inclusive": "2026-11-16",
         "feature_panel_sha256": panel_hash,
@@ -310,14 +332,127 @@ def regenerate_primary_models(project_root: Path) -> dict[str, pd.DataFrame]:
             name: importlib.metadata.version(name)
             for name in ["numpy", "pandas", "scikit-learn", "xgboost"]
         },
-        "test_usage": "Scored with the frozen model configuration for reporting; not used for tuning or model selection.",
+        "test_usage": (
+            "Scored with the frozen model configuration for reporting; "
+            "not used for tuning or model selection."
+        ),
         "legacy_xgboost_predictions": "results/robustness/legacy_xgboost_predictions.csv",
-        "pre_earnings_boundary_fix_predictions": "results/robustness/pre_earnings_calendar_boundary_fix_model_predictions.csv",
+        "pre_earnings_boundary_fix_predictions": (
+            "results/robustness/"
+            "pre_earnings_calendar_boundary_fix_model_predictions.csv"
+        ),
     }
     (audit_dir / "xgboost_primary_regeneration_metadata.json").write_text(
         json.dumps(metadata, indent=2, default=str) + "\n"
     )
-    return {"predictions": new_predictions, "metrics": new_metrics, "ensemble": ensemble}
+    return {
+        "predictions": new_predictions,
+        "metrics": new_metrics,
+        "ensemble": ensemble,
+    }
+
+
+def _refresh_baseline_outputs(panel: pd.DataFrame, results_dir: Path) -> None:
+    """Recompute majority and prevalence baselines from purged training rows."""
+    baseline_rows: list[dict[str, object]] = []
+    for ticker in TARGET_TICKERS:
+        ticker_panel = panel[panel["Ticker"].eq(ticker)]
+        train = ticker_panel[ticker_panel["split"].eq("train")]
+        prevalence = float(train["target_up_next_session"].mean())
+        majority = int(prevalence >= 0.5)
+        for split in ("validation", "test"):
+            current = ticker_panel[ticker_panel["split"].eq(split)]
+            y = current["target_up_next_session"].to_numpy(dtype=int)
+            majority_probability = np.full(
+                len(current), 1 - 1e-6 if majority else 1e-6
+            )
+            for model_name, probability in (
+                ("majority_class", majority_probability),
+                ("constant_train_prevalence", np.full(len(current), prevalence)),
+            ):
+                baseline_rows.append(
+                    {
+                        "Ticker": ticker,
+                        "Split": split,
+                        "Model": model_name,
+                        "Train positive prevalence": prevalence,
+                        "Train majority class": majority,
+                        **_metric_values(y, probability),
+                    }
+                )
+    baseline = pd.DataFrame(baseline_rows)
+    baseline_path = results_dir / "baselines" / "baseline_metrics.csv"
+    baseline.to_csv(baseline_path, index=False)
+
+    report_dir = results_dir / "report"
+    detailed = baseline.assign(**{"Feature Set": "baseline"})
+    detail_columns = [
+        "Feature Set",
+        "Model",
+        "Ticker",
+        "Split",
+        "log_loss",
+        "brier_score",
+        "accuracy",
+        "f1",
+        "roc_auc",
+    ]
+    detailed = detailed[detail_columns]
+
+    all_results_path = report_dir / "all_model_results.csv"
+    all_results = pd.read_csv(all_results_path)
+    all_results = pd.concat(
+        [
+            all_results[
+                ~all_results["Model"].isin(
+                    ["majority_class", "constant_train_prevalence"]
+                )
+            ],
+            detailed,
+        ],
+        ignore_index=True,
+    )
+    all_results.to_csv(all_results_path, index=False)
+
+    ticker_test_path = report_dir / "per_ticker_test_results.csv"
+    ticker_test = pd.read_csv(ticker_test_path)
+    ticker_test = pd.concat(
+        [
+            ticker_test[
+                ~ticker_test["Model"].isin(
+                    ["majority_class", "constant_train_prevalence"]
+                )
+            ],
+            detailed[detailed["Split"].eq("test")],
+        ],
+        ignore_index=True,
+    )
+    ticker_test.to_csv(ticker_test_path, index=False)
+
+    primary_path = report_dir / "final_primary_model_table.csv"
+    primary = pd.read_csv(primary_path)
+    baseline_primary = baseline.groupby(["Split", "Model"], as_index=False).agg(
+        rows=("Ticker", "nunique"),
+        log_loss=("log_loss", "mean"),
+        brier_score=("brier_score", "mean"),
+        accuracy=("accuracy", "mean"),
+        f1=("f1", "mean"),
+    )
+    auc = baseline.groupby(["Split", "Model"])["roc_auc"].mean().reset_index()
+    baseline_primary = baseline_primary.merge(auc, on=["Split", "Model"])
+    baseline_primary.insert(1, "Feature Set", "baseline")
+    primary = pd.concat(
+        [
+            primary[
+                ~primary["Model"].isin(
+                    ["majority_class", "constant_train_prevalence"]
+                )
+            ],
+            baseline_primary,
+        ],
+        ignore_index=True,
+    )
+    primary.to_csv(primary_path, index=False)
 
 
 def regenerate_primary_xgboost(project_root: Path) -> dict[str, pd.DataFrame]:

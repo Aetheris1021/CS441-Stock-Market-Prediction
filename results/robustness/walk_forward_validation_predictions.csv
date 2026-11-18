@@ -501,7 +501,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,AAPL,2018-2019,baseline,constant_train_prevalence,0,0.5253479125248509
 2019-12-27,AAPL,2018-2019,baseline,constant_train_prevalence,1,0.5253479125248509
 2019-12-30,AAPL,2018-2019,baseline,constant_train_prevalence,1,0.5253479125248509
-2019-12-31,AAPL,2018-2019,baseline,constant_train_prevalence,1,0.5253479125248509
 2018-01-02,AAPL,2018-2019,F1_technical,logistic_regression,0,0.488666124533395
 2018-01-03,AAPL,2018-2019,F1_technical,logistic_regression,1,0.5328659288495138
 2018-01-04,AAPL,2018-2019,F1_technical,logistic_regression,1,0.5367491587458713
@@ -1004,7 +1003,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,AAPL,2018-2019,F1_technical,logistic_regression,0,0.39238351694999546
 2019-12-27,AAPL,2018-2019,F1_technical,logistic_regression,1,0.389282787915042
 2019-12-30,AAPL,2018-2019,F1_technical,logistic_regression,1,0.400037554880798
-2019-12-31,AAPL,2018-2019,F1_technical,logistic_regression,1,0.40308373137422376
 2018-01-02,AAPL,2018-2019,F1_technical,xgboost,0,0.4507787227630615
 2018-01-03,AAPL,2018-2019,F1_technical,xgboost,1,0.5314357876777649
 2018-01-04,AAPL,2018-2019,F1_technical,xgboost,1,0.46757104992866516
@@ -1507,7 +1505,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,AAPL,2018-2019,F1_technical,xgboost,0,0.2998124957084656
 2019-12-27,AAPL,2018-2019,F1_technical,xgboost,1,0.34475740790367126
 2019-12-30,AAPL,2018-2019,F1_technical,xgboost,1,0.28514182567596436
-2019-12-31,AAPL,2018-2019,F1_technical,xgboost,1,0.2633223831653595
 2018-01-02,AAPL,2018-2019,F2_technical_market,logistic_regression,0,0.5373906354409465
 2018-01-03,AAPL,2018-2019,F2_technical_market,logistic_regression,1,0.5762155823785384
 2018-01-04,AAPL,2018-2019,F2_technical_market,logistic_regression,1,0.5276792423158098
@@ -2010,7 +2007,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,AAPL,2018-2019,F2_technical_market,logistic_regression,0,0.3926494496293596
 2019-12-27,AAPL,2018-2019,F2_technical_market,logistic_regression,1,0.40141333532283846
 2019-12-30,AAPL,2018-2019,F2_technical_market,logistic_regression,1,0.35897886295673126
-2019-12-31,AAPL,2018-2019,F2_technical_market,logistic_regression,1,0.3986351932384594
 2018-01-02,AAPL,2018-2019,F2_technical_market,xgboost,0,0.5526543855667114
 2018-01-03,AAPL,2018-2019,F2_technical_market,xgboost,1,0.6493626236915588
 2018-01-04,AAPL,2018-2019,F2_technical_market,xgboost,1,0.27123329043388367
@@ -2513,7 +2509,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,AAPL,2018-2019,F2_technical_market,xgboost,0,0.47602689266204834
 2019-12-27,AAPL,2018-2019,F2_technical_market,xgboost,1,0.41137558221817017
 2019-12-30,AAPL,2018-2019,F2_technical_market,xgboost,1,0.3366212844848633
-2019-12-31,AAPL,2018-2019,F2_technical_market,xgboost,1,0.5810453295707703
 2018-01-02,AAPL,2018-2019,F3_technical_market_earnings,logistic_regression,0,0.5341648653711926
 2018-01-03,AAPL,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.5849368537123536
 2018-01-04,AAPL,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.5289801913080193
@@ -3016,7 +3011,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,AAPL,2018-2019,F3_technical_market_earnings,logistic_regression,0,0.39972977607554455
 2019-12-27,AAPL,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.4218614669853586
 2019-12-30,AAPL,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.371958903752093
-2019-12-31,AAPL,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.41167655771331085
 2018-01-02,AAPL,2018-2019,F3_technical_market_earnings,xgboost,0,0.5303832292556763
 2018-01-03,AAPL,2018-2019,F3_technical_market_earnings,xgboost,1,0.6895769238471985
 2018-01-04,AAPL,2018-2019,F3_technical_market_earnings,xgboost,1,0.3030124604701996
@@ -3519,7 +3513,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,AAPL,2018-2019,F3_technical_market_earnings,xgboost,0,0.42213553190231323
 2019-12-27,AAPL,2018-2019,F3_technical_market_earnings,xgboost,1,0.4399603605270386
 2019-12-30,AAPL,2018-2019,F3_technical_market_earnings,xgboost,1,0.37028998136520386
-2019-12-31,AAPL,2018-2019,F3_technical_market_earnings,xgboost,1,0.5471676588058472
 2018-01-02,MSFT,2018-2019,baseline,constant_train_prevalence,1,0.5084493041749503
 2018-01-03,MSFT,2018-2019,baseline,constant_train_prevalence,1,0.5084493041749503
 2018-01-04,MSFT,2018-2019,baseline,constant_train_prevalence,1,0.5084493041749503
@@ -4022,7 +4015,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,MSFT,2018-2019,baseline,constant_train_prevalence,1,0.5084493041749503
 2019-12-27,MSFT,2018-2019,baseline,constant_train_prevalence,0,0.5084493041749503
 2019-12-30,MSFT,2018-2019,baseline,constant_train_prevalence,1,0.5084493041749503
-2019-12-31,MSFT,2018-2019,baseline,constant_train_prevalence,1,0.5084493041749503
 2018-01-02,MSFT,2018-2019,F1_technical,logistic_regression,1,0.5166306482840881
 2018-01-03,MSFT,2018-2019,F1_technical,logistic_regression,1,0.5162966715183114
 2018-01-04,MSFT,2018-2019,F1_technical,logistic_regression,1,0.4949236151006556
@@ -4525,7 +4517,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,MSFT,2018-2019,F1_technical,logistic_regression,1,0.3843290112930232
 2019-12-27,MSFT,2018-2019,F1_technical,logistic_regression,0,0.3842904286612223
 2019-12-30,MSFT,2018-2019,F1_technical,logistic_regression,1,0.4054749658926397
-2019-12-31,MSFT,2018-2019,F1_technical,logistic_regression,1,0.42251224810233484
 2018-01-02,MSFT,2018-2019,F1_technical,xgboost,1,0.4324626624584198
 2018-01-03,MSFT,2018-2019,F1_technical,xgboost,1,0.4025779366493225
 2018-01-04,MSFT,2018-2019,F1_technical,xgboost,1,0.35158926248550415
@@ -5028,7 +5019,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,MSFT,2018-2019,F1_technical,xgboost,1,0.4877080023288727
 2019-12-27,MSFT,2018-2019,F1_technical,xgboost,0,0.527839720249176
 2019-12-30,MSFT,2018-2019,F1_technical,xgboost,1,0.5864444375038147
-2019-12-31,MSFT,2018-2019,F1_technical,xgboost,1,0.6015971302986145
 2018-01-02,MSFT,2018-2019,F2_technical_market,logistic_regression,1,0.4808139630619122
 2018-01-03,MSFT,2018-2019,F2_technical_market,logistic_regression,1,0.497853679248991
 2018-01-04,MSFT,2018-2019,F2_technical_market,logistic_regression,1,0.49405478071531683
@@ -5531,7 +5521,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,MSFT,2018-2019,F2_technical_market,logistic_regression,1,0.28587934871028775
 2019-12-27,MSFT,2018-2019,F2_technical_market,logistic_regression,0,0.32515384112986034
 2019-12-30,MSFT,2018-2019,F2_technical_market,logistic_regression,1,0.3127521669136794
-2019-12-31,MSFT,2018-2019,F2_technical_market,logistic_regression,1,0.3867390122768244
 2018-01-02,MSFT,2018-2019,F2_technical_market,xgboost,1,0.4087105095386505
 2018-01-03,MSFT,2018-2019,F2_technical_market,xgboost,1,0.4759359359741211
 2018-01-04,MSFT,2018-2019,F2_technical_market,xgboost,1,0.501967191696167
@@ -6034,7 +6023,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,MSFT,2018-2019,F2_technical_market,xgboost,1,0.4146697521209717
 2019-12-27,MSFT,2018-2019,F2_technical_market,xgboost,0,0.4345494508743286
 2019-12-30,MSFT,2018-2019,F2_technical_market,xgboost,1,0.6016435027122498
-2019-12-31,MSFT,2018-2019,F2_technical_market,xgboost,1,0.5255639553070068
 2018-01-02,MSFT,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.4842294985678261
 2018-01-03,MSFT,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.496480578861583
 2018-01-04,MSFT,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.4925055630323826
@@ -6537,7 +6525,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,MSFT,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.2951024959900047
 2019-12-27,MSFT,2018-2019,F3_technical_market_earnings,logistic_regression,0,0.33247359463270026
 2019-12-30,MSFT,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.321464665976868
-2019-12-31,MSFT,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.39292850512715377
 2018-01-02,MSFT,2018-2019,F3_technical_market_earnings,xgboost,1,0.35237815976142883
 2018-01-03,MSFT,2018-2019,F3_technical_market_earnings,xgboost,1,0.4077796936035156
 2018-01-04,MSFT,2018-2019,F3_technical_market_earnings,xgboost,1,0.48266658186912537
@@ -7040,7 +7027,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,MSFT,2018-2019,F3_technical_market_earnings,xgboost,1,0.3987322151660919
 2019-12-27,MSFT,2018-2019,F3_technical_market_earnings,xgboost,0,0.4184721112251282
 2019-12-30,MSFT,2018-2019,F3_technical_market_earnings,xgboost,1,0.6047435998916626
-2019-12-31,MSFT,2018-2019,F3_technical_market_earnings,xgboost,1,0.5215290784835815
 2018-01-02,NVDA,2018-2019,baseline,constant_train_prevalence,1,0.5178926441351889
 2018-01-03,NVDA,2018-2019,baseline,constant_train_prevalence,1,0.5178926441351889
 2018-01-04,NVDA,2018-2019,baseline,constant_train_prevalence,1,0.5178926441351889
@@ -7543,7 +7529,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,NVDA,2018-2019,baseline,constant_train_prevalence,0,0.5178926441351889
 2019-12-27,NVDA,2018-2019,baseline,constant_train_prevalence,0,0.5178926441351889
 2019-12-30,NVDA,2018-2019,baseline,constant_train_prevalence,1,0.5178926441351889
-2019-12-31,NVDA,2018-2019,baseline,constant_train_prevalence,1,0.5178926441351889
 2018-01-02,NVDA,2018-2019,F1_technical,logistic_regression,1,0.46596065939971326
 2018-01-03,NVDA,2018-2019,F1_technical,logistic_regression,1,0.4616335458650412
 2018-01-04,NVDA,2018-2019,F1_technical,logistic_regression,1,0.47336448409258364
@@ -8046,7 +8031,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,NVDA,2018-2019,F1_technical,logistic_regression,0,0.5015859550561499
 2019-12-27,NVDA,2018-2019,F1_technical,logistic_regression,0,0.5158463831349164
 2019-12-30,NVDA,2018-2019,F1_technical,logistic_regression,1,0.5268158065870925
-2019-12-31,NVDA,2018-2019,F1_technical,logistic_regression,1,0.5086396885839073
 2018-01-02,NVDA,2018-2019,F1_technical,xgboost,1,0.5142503380775452
 2018-01-03,NVDA,2018-2019,F1_technical,xgboost,1,0.4894212484359741
 2018-01-04,NVDA,2018-2019,F1_technical,xgboost,1,0.4170003831386566
@@ -8549,7 +8533,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,NVDA,2018-2019,F1_technical,xgboost,0,0.38081806898117065
 2019-12-27,NVDA,2018-2019,F1_technical,xgboost,0,0.4778148829936981
 2019-12-30,NVDA,2018-2019,F1_technical,xgboost,1,0.47586730122566223
-2019-12-31,NVDA,2018-2019,F1_technical,xgboost,1,0.4850718677043915
 2018-01-02,NVDA,2018-2019,F2_technical_market,logistic_regression,1,0.4604129729864531
 2018-01-03,NVDA,2018-2019,F2_technical_market,logistic_regression,1,0.467133120571399
 2018-01-04,NVDA,2018-2019,F2_technical_market,logistic_regression,1,0.44653992216378124
@@ -9052,7 +9035,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,NVDA,2018-2019,F2_technical_market,logistic_regression,0,0.415612575256971
 2019-12-27,NVDA,2018-2019,F2_technical_market,logistic_regression,0,0.4494133580672134
 2019-12-30,NVDA,2018-2019,F2_technical_market,logistic_regression,1,0.4415767768768102
-2019-12-31,NVDA,2018-2019,F2_technical_market,logistic_regression,1,0.5105016589090265
 2018-01-02,NVDA,2018-2019,F2_technical_market,xgboost,1,0.5639770030975342
 2018-01-03,NVDA,2018-2019,F2_technical_market,xgboost,1,0.4849344789981842
 2018-01-04,NVDA,2018-2019,F2_technical_market,xgboost,1,0.43107858300209045
@@ -9555,7 +9537,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,NVDA,2018-2019,F2_technical_market,xgboost,0,0.4139266610145569
 2019-12-27,NVDA,2018-2019,F2_technical_market,xgboost,0,0.49791374802589417
 2019-12-30,NVDA,2018-2019,F2_technical_market,xgboost,1,0.38197165727615356
-2019-12-31,NVDA,2018-2019,F2_technical_market,xgboost,1,0.357719361782074
 2018-01-02,NVDA,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.4650859168993742
 2018-01-03,NVDA,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.4707695976240888
 2018-01-04,NVDA,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.4445866223158633
@@ -10058,7 +10039,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,NVDA,2018-2019,F3_technical_market_earnings,logistic_regression,0,0.42086703467877434
 2019-12-27,NVDA,2018-2019,F3_technical_market_earnings,logistic_regression,0,0.45698382441448454
 2019-12-30,NVDA,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.447404765742961
-2019-12-31,NVDA,2018-2019,F3_technical_market_earnings,logistic_regression,1,0.5184534314471896
 2018-01-02,NVDA,2018-2019,F3_technical_market_earnings,xgboost,1,0.5090435743331909
 2018-01-03,NVDA,2018-2019,F3_technical_market_earnings,xgboost,1,0.5056979656219482
 2018-01-04,NVDA,2018-2019,F3_technical_market_earnings,xgboost,1,0.4325660467147827
@@ -10561,7 +10541,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2019-12-26,NVDA,2018-2019,F3_technical_market_earnings,xgboost,0,0.45426005125045776
 2019-12-27,NVDA,2018-2019,F3_technical_market_earnings,xgboost,0,0.44954246282577515
 2019-12-30,NVDA,2018-2019,F3_technical_market_earnings,xgboost,1,0.3729451596736908
-2019-12-31,NVDA,2018-2019,F3_technical_market_earnings,xgboost,1,0.3765738904476166
 2020-01-02,AAPL,2020-2021,baseline,constant_train_prevalence,0,0.5300198807157057
 2020-01-03,AAPL,2020-2021,baseline,constant_train_prevalence,1,0.5300198807157057
 2020-01-06,AAPL,2020-2021,baseline,constant_train_prevalence,0,0.5300198807157057
@@ -11066,7 +11045,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,AAPL,2020-2021,baseline,constant_train_prevalence,1,0.5300198807157057
 2021-12-29,AAPL,2020-2021,baseline,constant_train_prevalence,0,0.5300198807157057
 2021-12-30,AAPL,2020-2021,baseline,constant_train_prevalence,0,0.5300198807157057
-2021-12-31,AAPL,2020-2021,baseline,constant_train_prevalence,1,0.5300198807157057
 2020-01-02,AAPL,2020-2021,F1_technical,logistic_regression,0,0.5950891036881496
 2020-01-03,AAPL,2020-2021,F1_technical,logistic_regression,1,0.5883933610170944
 2020-01-06,AAPL,2020-2021,F1_technical,logistic_regression,0,0.5779888407702748
@@ -11571,7 +11549,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,AAPL,2020-2021,F1_technical,logistic_regression,1,0.6126988832529653
 2021-12-29,AAPL,2020-2021,F1_technical,logistic_regression,0,0.5719492510009713
 2021-12-30,AAPL,2020-2021,F1_technical,logistic_regression,0,0.5577262375993547
-2021-12-31,AAPL,2020-2021,F1_technical,logistic_regression,1,0.5562820800972882
 2020-01-02,AAPL,2020-2021,F1_technical,xgboost,0,0.3978116810321808
 2020-01-03,AAPL,2020-2021,F1_technical,xgboost,1,0.4500114619731903
 2020-01-06,AAPL,2020-2021,F1_technical,xgboost,0,0.4398554861545563
@@ -12076,7 +12053,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,AAPL,2020-2021,F1_technical,xgboost,1,0.6210542917251587
 2021-12-29,AAPL,2020-2021,F1_technical,xgboost,0,0.5332598090171814
 2021-12-30,AAPL,2020-2021,F1_technical,xgboost,0,0.3420824706554413
-2021-12-31,AAPL,2020-2021,F1_technical,xgboost,1,0.5400749444961548
 2020-01-02,AAPL,2020-2021,F2_technical_market,logistic_regression,0,0.6462887080639577
 2020-01-03,AAPL,2020-2021,F2_technical_market,logistic_regression,1,0.6188438305543942
 2020-01-06,AAPL,2020-2021,F2_technical_market,logistic_regression,0,0.5842404309875668
@@ -12581,7 +12557,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,AAPL,2020-2021,F2_technical_market,logistic_regression,1,0.6400955456601689
 2021-12-29,AAPL,2020-2021,F2_technical_market,logistic_regression,0,0.595167145504332
 2021-12-30,AAPL,2020-2021,F2_technical_market,logistic_regression,0,0.5996028449837082
-2021-12-31,AAPL,2020-2021,F2_technical_market,logistic_regression,1,0.5824228269664096
 2020-01-02,AAPL,2020-2021,F2_technical_market,xgboost,0,0.7064310908317566
 2020-01-03,AAPL,2020-2021,F2_technical_market,xgboost,1,0.6642751693725586
 2020-01-06,AAPL,2020-2021,F2_technical_market,xgboost,0,0.5020638704299927
@@ -13086,7 +13061,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,AAPL,2020-2021,F2_technical_market,xgboost,1,0.6719931364059448
 2021-12-29,AAPL,2020-2021,F2_technical_market,xgboost,0,0.6712372303009033
 2021-12-30,AAPL,2020-2021,F2_technical_market,xgboost,0,0.6130693554878235
-2021-12-31,AAPL,2020-2021,F2_technical_market,xgboost,1,0.564889132976532
 2020-01-02,AAPL,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.6519680269008343
 2020-01-03,AAPL,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.6282718010149115
 2020-01-06,AAPL,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.5875812366609872
@@ -13591,7 +13565,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,AAPL,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.6575969437910514
 2021-12-29,AAPL,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.6110112007463672
 2021-12-30,AAPL,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.6138357892302808
-2021-12-31,AAPL,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.5956218056904349
 2020-01-02,AAPL,2020-2021,F3_technical_market_earnings,xgboost,0,0.7153569459915161
 2020-01-03,AAPL,2020-2021,F3_technical_market_earnings,xgboost,1,0.7281111478805542
 2020-01-06,AAPL,2020-2021,F3_technical_market_earnings,xgboost,0,0.4858900010585785
@@ -14096,7 +14069,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,AAPL,2020-2021,F3_technical_market_earnings,xgboost,1,0.565352737903595
 2021-12-29,AAPL,2020-2021,F3_technical_market_earnings,xgboost,0,0.6648354530334473
 2021-12-30,AAPL,2020-2021,F3_technical_market_earnings,xgboost,0,0.6479052305221558
-2021-12-31,AAPL,2020-2021,F3_technical_market_earnings,xgboost,1,0.6004205942153931
 2020-01-02,MSFT,2020-2021,baseline,constant_train_prevalence,0,0.5208747514910537
 2020-01-03,MSFT,2020-2021,baseline,constant_train_prevalence,1,0.5208747514910537
 2020-01-06,MSFT,2020-2021,baseline,constant_train_prevalence,0,0.5208747514910537
@@ -14601,7 +14573,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,MSFT,2020-2021,baseline,constant_train_prevalence,1,0.5208747514910537
 2021-12-29,MSFT,2020-2021,baseline,constant_train_prevalence,0,0.5208747514910537
 2021-12-30,MSFT,2020-2021,baseline,constant_train_prevalence,0,0.5208747514910537
-2021-12-31,MSFT,2020-2021,baseline,constant_train_prevalence,0,0.5208747514910537
 2020-01-02,MSFT,2020-2021,F1_technical,logistic_regression,0,0.5372343650296728
 2020-01-03,MSFT,2020-2021,F1_technical,logistic_regression,1,0.5935667212304082
 2020-01-06,MSFT,2020-2021,F1_technical,logistic_regression,0,0.5792701721947899
@@ -15106,7 +15077,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,MSFT,2020-2021,F1_technical,logistic_regression,1,0.4446568967807336
 2021-12-29,MSFT,2020-2021,F1_technical,logistic_regression,0,0.4078659910601469
 2021-12-30,MSFT,2020-2021,F1_technical,logistic_regression,0,0.44434543548443045
-2021-12-31,MSFT,2020-2021,F1_technical,logistic_regression,0,0.49751767196635543
 2020-01-02,MSFT,2020-2021,F1_technical,xgboost,0,0.3881998658180237
 2020-01-03,MSFT,2020-2021,F1_technical,xgboost,1,0.5046126842498779
 2020-01-06,MSFT,2020-2021,F1_technical,xgboost,0,0.47661688923835754
@@ -15611,7 +15581,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,MSFT,2020-2021,F1_technical,xgboost,1,0.6372817754745483
 2021-12-29,MSFT,2020-2021,F1_technical,xgboost,0,0.5528947114944458
 2021-12-30,MSFT,2020-2021,F1_technical,xgboost,0,0.5737794041633606
-2021-12-31,MSFT,2020-2021,F1_technical,xgboost,0,0.7477653622627258
 2020-01-02,MSFT,2020-2021,F2_technical_market,logistic_regression,0,0.5119362284502658
 2020-01-03,MSFT,2020-2021,F2_technical_market,logistic_regression,1,0.5730926681462039
 2020-01-06,MSFT,2020-2021,F2_technical_market,logistic_regression,0,0.5421167881600079
@@ -16116,7 +16085,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,MSFT,2020-2021,F2_technical_market,logistic_regression,1,0.4294481041004429
 2021-12-29,MSFT,2020-2021,F2_technical_market,logistic_regression,0,0.4426888140662484
 2021-12-30,MSFT,2020-2021,F2_technical_market,logistic_regression,0,0.4474026215073088
-2021-12-31,MSFT,2020-2021,F2_technical_market,logistic_regression,0,0.4942596568303077
 2020-01-02,MSFT,2020-2021,F2_technical_market,xgboost,0,0.4812343120574951
 2020-01-03,MSFT,2020-2021,F2_technical_market,xgboost,1,0.5708547830581665
 2020-01-06,MSFT,2020-2021,F2_technical_market,xgboost,0,0.4788772761821747
@@ -16621,7 +16589,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,MSFT,2020-2021,F2_technical_market,xgboost,1,0.45479488372802734
 2021-12-29,MSFT,2020-2021,F2_technical_market,xgboost,0,0.4164828658103943
 2021-12-30,MSFT,2020-2021,F2_technical_market,xgboost,0,0.6504178643226624
-2021-12-31,MSFT,2020-2021,F2_technical_market,xgboost,0,0.7314915060997009
 2020-01-02,MSFT,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.5113868810277217
 2020-01-03,MSFT,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.5739771832145771
 2020-01-06,MSFT,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.5439325827750323
@@ -17126,7 +17093,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,MSFT,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.4318434813726785
 2021-12-29,MSFT,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.4458866259565732
 2021-12-30,MSFT,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.45027072604442114
-2021-12-31,MSFT,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.49612972292438823
 2020-01-02,MSFT,2020-2021,F3_technical_market_earnings,xgboost,0,0.43078601360321045
 2020-01-03,MSFT,2020-2021,F3_technical_market_earnings,xgboost,1,0.5333947539329529
 2020-01-06,MSFT,2020-2021,F3_technical_market_earnings,xgboost,0,0.46272367238998413
@@ -17631,7 +17597,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,MSFT,2020-2021,F3_technical_market_earnings,xgboost,1,0.5299973487854004
 2021-12-29,MSFT,2020-2021,F3_technical_market_earnings,xgboost,0,0.43676963448524475
 2021-12-30,MSFT,2020-2021,F3_technical_market_earnings,xgboost,0,0.6336795687675476
-2021-12-31,MSFT,2020-2021,F3_technical_market_earnings,xgboost,0,0.7513842582702637
 2020-01-02,NVDA,2020-2021,baseline,constant_train_prevalence,0,0.5196819085487078
 2020-01-03,NVDA,2020-2021,baseline,constant_train_prevalence,1,0.5196819085487078
 2020-01-06,NVDA,2020-2021,baseline,constant_train_prevalence,1,0.5196819085487078
@@ -18136,7 +18101,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,NVDA,2020-2021,baseline,constant_train_prevalence,0,0.5196819085487078
 2021-12-29,NVDA,2020-2021,baseline,constant_train_prevalence,0,0.5196819085487078
 2021-12-30,NVDA,2020-2021,baseline,constant_train_prevalence,0,0.5196819085487078
-2021-12-31,NVDA,2020-2021,baseline,constant_train_prevalence,1,0.5196819085487078
 2020-01-02,NVDA,2020-2021,F1_technical,logistic_regression,0,0.47952712220486
 2020-01-03,NVDA,2020-2021,F1_technical,logistic_regression,1,0.5187018099492496
 2020-01-06,NVDA,2020-2021,F1_technical,logistic_regression,1,0.5091543962635382
@@ -18641,7 +18605,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,NVDA,2020-2021,F1_technical,logistic_regression,0,0.5657689500333336
 2021-12-29,NVDA,2020-2021,F1_technical,logistic_regression,0,0.5425007076932048
 2021-12-30,NVDA,2020-2021,F1_technical,logistic_regression,0,0.5320206853741688
-2021-12-31,NVDA,2020-2021,F1_technical,logistic_regression,1,0.5078361254666196
 2020-01-02,NVDA,2020-2021,F1_technical,xgboost,0,0.3749427795410156
 2020-01-03,NVDA,2020-2021,F1_technical,xgboost,1,0.5296941995620728
 2020-01-06,NVDA,2020-2021,F1_technical,xgboost,1,0.5393297672271729
@@ -19146,7 +19109,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,NVDA,2020-2021,F1_technical,xgboost,0,0.47735872864723206
 2021-12-29,NVDA,2020-2021,F1_technical,xgboost,0,0.5628596544265747
 2021-12-30,NVDA,2020-2021,F1_technical,xgboost,0,0.5767210125923157
-2021-12-31,NVDA,2020-2021,F1_technical,xgboost,1,0.540655791759491
 2020-01-02,NVDA,2020-2021,F2_technical_market,logistic_regression,0,0.4886146933306743
 2020-01-03,NVDA,2020-2021,F2_technical_market,logistic_regression,1,0.5414230691885633
 2020-01-06,NVDA,2020-2021,F2_technical_market,logistic_regression,1,0.4927529214683982
@@ -19651,7 +19613,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,NVDA,2020-2021,F2_technical_market,logistic_regression,0,0.5424210816611456
 2021-12-29,NVDA,2020-2021,F2_technical_market,logistic_regression,0,0.5304699015356454
 2021-12-30,NVDA,2020-2021,F2_technical_market,logistic_regression,0,0.5357780824826309
-2021-12-31,NVDA,2020-2021,F2_technical_market,logistic_regression,1,0.5077023662666459
 2020-01-02,NVDA,2020-2021,F2_technical_market,xgboost,0,0.5067313313484192
 2020-01-03,NVDA,2020-2021,F2_technical_market,xgboost,1,0.5035416483879089
 2020-01-06,NVDA,2020-2021,F2_technical_market,xgboost,1,0.4879242181777954
@@ -20156,7 +20117,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,NVDA,2020-2021,F2_technical_market,xgboost,0,0.45276445150375366
 2021-12-29,NVDA,2020-2021,F2_technical_market,xgboost,0,0.436489999294281
 2021-12-30,NVDA,2020-2021,F2_technical_market,xgboost,0,0.5394203662872314
-2021-12-31,NVDA,2020-2021,F2_technical_market,xgboost,1,0.5392630696296692
 2020-01-02,NVDA,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.48942052559783306
 2020-01-03,NVDA,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.542429194734514
 2020-01-06,NVDA,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.4934355216184922
@@ -20661,7 +20621,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,NVDA,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.541523989314456
 2021-12-29,NVDA,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.5304843236015101
 2021-12-30,NVDA,2020-2021,F3_technical_market_earnings,logistic_regression,0,0.5351440820823163
-2021-12-31,NVDA,2020-2021,F3_technical_market_earnings,logistic_regression,1,0.5070492452972639
 2020-01-02,NVDA,2020-2021,F3_technical_market_earnings,xgboost,0,0.4539734125137329
 2020-01-03,NVDA,2020-2021,F3_technical_market_earnings,xgboost,1,0.5119878053665161
 2020-01-06,NVDA,2020-2021,F3_technical_market_earnings,xgboost,1,0.478554904460907
@@ -21166,7 +21125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2021-12-28,NVDA,2020-2021,F3_technical_market_earnings,xgboost,0,0.45907410979270935
 2021-12-29,NVDA,2020-2021,F3_technical_market_earnings,xgboost,0,0.47145646810531616
 2021-12-30,NVDA,2020-2021,F3_technical_market_earnings,xgboost,0,0.528343915939331
-2021-12-31,NVDA,2020-2021,F3_technical_market_earnings,xgboost,1,0.5388493537902832
 2022-01-03,AAPL,2022-2023,baseline,constant_train_prevalence,0,0.5311258278145695
 2022-01-04,AAPL,2022-2023,baseline,constant_train_prevalence,0,0.5311258278145695
 2022-01-05,AAPL,2022-2023,baseline,constant_train_prevalence,0,0.5311258278145695
@@ -21667,7 +21625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,AAPL,2022-2023,baseline,constant_train_prevalence,1,0.5311258278145695
 2023-12-27,AAPL,2022-2023,baseline,constant_train_prevalence,1,0.5311258278145695
 2023-12-28,AAPL,2022-2023,baseline,constant_train_prevalence,0,0.5311258278145695
-2023-12-29,AAPL,2022-2023,baseline,constant_train_prevalence,0,0.5311258278145695
 2022-01-03,AAPL,2022-2023,F1_technical,logistic_regression,0,0.49222535694536707
 2022-01-04,AAPL,2022-2023,F1_technical,logistic_regression,0,0.5403583360378764
 2022-01-05,AAPL,2022-2023,F1_technical,logistic_regression,0,0.539255982166104
@@ -22168,7 +22125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,AAPL,2022-2023,F1_technical,logistic_regression,1,0.544624231906904
 2023-12-27,AAPL,2022-2023,F1_technical,logistic_regression,1,0.5371803745500038
 2023-12-28,AAPL,2022-2023,F1_technical,logistic_regression,0,0.5470786476972467
-2023-12-29,AAPL,2022-2023,F1_technical,logistic_regression,0,0.5529536016750028
 2022-01-03,AAPL,2022-2023,F1_technical,xgboost,0,0.5527104139328003
 2022-01-04,AAPL,2022-2023,F1_technical,xgboost,0,0.5285412669181824
 2022-01-05,AAPL,2022-2023,F1_technical,xgboost,0,0.5765637159347534
@@ -22669,7 +22625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,AAPL,2022-2023,F1_technical,xgboost,1,0.5512863993644714
 2023-12-27,AAPL,2022-2023,F1_technical,xgboost,1,0.5183676481246948
 2023-12-28,AAPL,2022-2023,F1_technical,xgboost,0,0.5567999482154846
-2023-12-29,AAPL,2022-2023,F1_technical,xgboost,0,0.5207129120826721
 2022-01-03,AAPL,2022-2023,F2_technical_market,logistic_regression,0,0.48373014278090226
 2022-01-04,AAPL,2022-2023,F2_technical_market,logistic_regression,0,0.5541109266701033
 2022-01-05,AAPL,2022-2023,F2_technical_market,logistic_regression,0,0.5872609823029021
@@ -23170,7 +23125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,AAPL,2022-2023,F2_technical_market,logistic_regression,1,0.5614350940595237
 2023-12-27,AAPL,2022-2023,F2_technical_market,logistic_regression,1,0.5688087609689467
 2023-12-28,AAPL,2022-2023,F2_technical_market,logistic_regression,0,0.5277709155792278
-2023-12-29,AAPL,2022-2023,F2_technical_market,logistic_regression,0,0.5496908411774282
 2022-01-03,AAPL,2022-2023,F2_technical_market,xgboost,0,0.4978208541870117
 2022-01-04,AAPL,2022-2023,F2_technical_market,xgboost,0,0.4800138473510742
 2022-01-05,AAPL,2022-2023,F2_technical_market,xgboost,0,0.472467839717865
@@ -23671,7 +23625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,AAPL,2022-2023,F2_technical_market,xgboost,1,0.6216228008270264
 2023-12-27,AAPL,2022-2023,F2_technical_market,xgboost,1,0.6791795492172241
 2023-12-28,AAPL,2022-2023,F2_technical_market,xgboost,0,0.4468335509300232
-2023-12-29,AAPL,2022-2023,F2_technical_market,xgboost,0,0.5822594165802002
 2022-01-03,AAPL,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.4819743691769083
 2022-01-04,AAPL,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5610272668090021
 2022-01-05,AAPL,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5886160869070007
@@ -24172,7 +24125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,AAPL,2022-2023,F3_technical_market_earnings,logistic_regression,1,0.5603035101185231
 2023-12-27,AAPL,2022-2023,F3_technical_market_earnings,logistic_regression,1,0.5693239845892482
 2023-12-28,AAPL,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5229738076609324
-2023-12-29,AAPL,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5474075967713342
 2022-01-03,AAPL,2022-2023,F3_technical_market_earnings,xgboost,0,0.5000948905944824
 2022-01-04,AAPL,2022-2023,F3_technical_market_earnings,xgboost,0,0.5033939480781555
 2022-01-05,AAPL,2022-2023,F3_technical_market_earnings,xgboost,0,0.4833170473575592
@@ -24673,7 +24625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,AAPL,2022-2023,F3_technical_market_earnings,xgboost,1,0.6079409718513489
 2023-12-27,AAPL,2022-2023,F3_technical_market_earnings,xgboost,1,0.6571122407913208
 2023-12-28,AAPL,2022-2023,F3_technical_market_earnings,xgboost,0,0.45932528376579285
-2023-12-29,AAPL,2022-2023,F3_technical_market_earnings,xgboost,0,0.5676611661911011
 2022-01-03,MSFT,2022-2023,baseline,constant_train_prevalence,0,0.5251655629139073
 2022-01-04,MSFT,2022-2023,baseline,constant_train_prevalence,0,0.5251655629139073
 2022-01-05,MSFT,2022-2023,baseline,constant_train_prevalence,0,0.5251655629139073
@@ -25174,7 +25125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,MSFT,2022-2023,baseline,constant_train_prevalence,0,0.5251655629139073
 2023-12-27,MSFT,2022-2023,baseline,constant_train_prevalence,1,0.5251655629139073
 2023-12-28,MSFT,2022-2023,baseline,constant_train_prevalence,1,0.5251655629139073
-2023-12-29,MSFT,2022-2023,baseline,constant_train_prevalence,0,0.5251655629139073
 2022-01-03,MSFT,2022-2023,F1_technical,logistic_regression,0,0.5491171330897724
 2022-01-04,MSFT,2022-2023,F1_technical,logistic_regression,0,0.5608848692224957
 2022-01-05,MSFT,2022-2023,F1_technical,logistic_regression,0,0.6032784513100452
@@ -25675,7 +25625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,MSFT,2022-2023,F1_technical,logistic_regression,0,0.5472432043168113
 2023-12-27,MSFT,2022-2023,F1_technical,logistic_regression,1,0.5536617229626223
 2023-12-28,MSFT,2022-2023,F1_technical,logistic_regression,1,0.5426444393313995
-2023-12-29,MSFT,2022-2023,F1_technical,logistic_regression,0,0.5470627448043957
 2022-01-03,MSFT,2022-2023,F1_technical,xgboost,0,0.7179241180419922
 2022-01-04,MSFT,2022-2023,F1_technical,xgboost,0,0.6492838263511658
 2022-01-05,MSFT,2022-2023,F1_technical,xgboost,0,0.5469902157783508
@@ -26176,7 +26125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,MSFT,2022-2023,F1_technical,xgboost,0,0.5556670427322388
 2023-12-27,MSFT,2022-2023,F1_technical,xgboost,1,0.7393386960029602
 2023-12-28,MSFT,2022-2023,F1_technical,xgboost,1,0.7295099496841431
-2023-12-29,MSFT,2022-2023,F1_technical,xgboost,0,0.5104705691337585
 2022-01-03,MSFT,2022-2023,F2_technical_market,logistic_regression,0,0.5341759482446251
 2022-01-04,MSFT,2022-2023,F2_technical_market,logistic_regression,0,0.5073134789305652
 2022-01-05,MSFT,2022-2023,F2_technical_market,logistic_regression,0,0.5973030921958491
@@ -26677,7 +26625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,MSFT,2022-2023,F2_technical_market,logistic_regression,0,0.5594014508935603
 2023-12-27,MSFT,2022-2023,F2_technical_market,logistic_regression,1,0.5439565498597921
 2023-12-28,MSFT,2022-2023,F2_technical_market,logistic_regression,1,0.5129138160998752
-2023-12-29,MSFT,2022-2023,F2_technical_market,logistic_regression,0,0.5451308557311572
 2022-01-03,MSFT,2022-2023,F2_technical_market,xgboost,0,0.48904943466186523
 2022-01-04,MSFT,2022-2023,F2_technical_market,xgboost,0,0.514076828956604
 2022-01-05,MSFT,2022-2023,F2_technical_market,xgboost,0,0.4910711944103241
@@ -27178,7 +27125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,MSFT,2022-2023,F2_technical_market,xgboost,0,0.6766418218612671
 2023-12-27,MSFT,2022-2023,F2_technical_market,xgboost,1,0.7407364249229431
 2023-12-28,MSFT,2022-2023,F2_technical_market,xgboost,1,0.6726846694946289
-2023-12-29,MSFT,2022-2023,F2_technical_market,xgboost,0,0.5700110197067261
 2022-01-03,MSFT,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5331186133702196
 2022-01-04,MSFT,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5061274177513622
 2022-01-05,MSFT,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5964692763498464
@@ -27679,7 +27625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,MSFT,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5606600337581051
 2023-12-27,MSFT,2022-2023,F3_technical_market_earnings,logistic_regression,1,0.5448374310883212
 2023-12-28,MSFT,2022-2023,F3_technical_market_earnings,logistic_regression,1,0.5133979927858898
-2023-12-29,MSFT,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5453732352098937
 2022-01-03,MSFT,2022-2023,F3_technical_market_earnings,xgboost,0,0.4646681845188141
 2022-01-04,MSFT,2022-2023,F3_technical_market_earnings,xgboost,0,0.6054683327674866
 2022-01-05,MSFT,2022-2023,F3_technical_market_earnings,xgboost,0,0.5807023048400879
@@ -28180,7 +28125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,MSFT,2022-2023,F3_technical_market_earnings,xgboost,0,0.6666682958602905
 2023-12-27,MSFT,2022-2023,F3_technical_market_earnings,xgboost,1,0.703356921672821
 2023-12-28,MSFT,2022-2023,F3_technical_market_earnings,xgboost,1,0.6984045505523682
-2023-12-29,MSFT,2022-2023,F3_technical_market_earnings,xgboost,0,0.5961267948150635
 2022-01-03,NVDA,2022-2023,baseline,constant_train_prevalence,0,0.5264900662251656
 2022-01-04,NVDA,2022-2023,baseline,constant_train_prevalence,0,0.5264900662251656
 2022-01-05,NVDA,2022-2023,baseline,constant_train_prevalence,1,0.5264900662251656
@@ -28681,7 +28625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,NVDA,2022-2023,baseline,constant_train_prevalence,1,0.5264900662251656
 2023-12-27,NVDA,2022-2023,baseline,constant_train_prevalence,1,0.5264900662251656
 2023-12-28,NVDA,2022-2023,baseline,constant_train_prevalence,0,0.5264900662251656
-2023-12-29,NVDA,2022-2023,baseline,constant_train_prevalence,0,0.5264900662251656
 2022-01-03,NVDA,2022-2023,F1_technical,logistic_regression,0,0.4797703765238679
 2022-01-04,NVDA,2022-2023,F1_technical,logistic_regression,0,0.5437977309626855
 2022-01-05,NVDA,2022-2023,F1_technical,logistic_regression,1,0.5690363712112535
@@ -29182,7 +29125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,NVDA,2022-2023,F1_technical,logistic_regression,1,0.4687733716566366
 2023-12-27,NVDA,2022-2023,F1_technical,logistic_regression,1,0.47085545572674153
 2023-12-28,NVDA,2022-2023,F1_technical,logistic_regression,0,0.4785201995813934
-2023-12-29,NVDA,2022-2023,F1_technical,logistic_regression,0,0.4939418417600966
 2022-01-03,NVDA,2022-2023,F1_technical,xgboost,0,0.5163200497627258
 2022-01-04,NVDA,2022-2023,F1_technical,xgboost,0,0.634228527545929
 2022-01-05,NVDA,2022-2023,F1_technical,xgboost,1,0.6250623464584351
@@ -29683,7 +29625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,NVDA,2022-2023,F1_technical,xgboost,1,0.4119439721107483
 2023-12-27,NVDA,2022-2023,F1_technical,xgboost,1,0.4976678788661957
 2023-12-28,NVDA,2022-2023,F1_technical,xgboost,0,0.4848756790161133
-2023-12-29,NVDA,2022-2023,F1_technical,xgboost,0,0.44576892256736755
 2022-01-03,NVDA,2022-2023,F2_technical_market,logistic_regression,0,0.4433310555102074
 2022-01-04,NVDA,2022-2023,F2_technical_market,logistic_regression,0,0.5262359252422864
 2022-01-05,NVDA,2022-2023,F2_technical_market,logistic_regression,1,0.5790786707468535
@@ -30184,7 +30125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,NVDA,2022-2023,F2_technical_market,logistic_regression,1,0.4549010461522353
 2023-12-27,NVDA,2022-2023,F2_technical_market,logistic_regression,1,0.4960775698030052
 2023-12-28,NVDA,2022-2023,F2_technical_market,logistic_regression,0,0.44396020797494967
-2023-12-29,NVDA,2022-2023,F2_technical_market,logistic_regression,0,0.4841807857913093
 2022-01-03,NVDA,2022-2023,F2_technical_market,xgboost,0,0.44000527262687683
 2022-01-04,NVDA,2022-2023,F2_technical_market,xgboost,0,0.5347360968589783
 2022-01-05,NVDA,2022-2023,F2_technical_market,xgboost,1,0.5534695386886597
@@ -30685,7 +30625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,NVDA,2022-2023,F2_technical_market,xgboost,1,0.5236053466796875
 2023-12-27,NVDA,2022-2023,F2_technical_market,xgboost,1,0.40518611669540405
 2023-12-28,NVDA,2022-2023,F2_technical_market,xgboost,0,0.5642470121383667
-2023-12-29,NVDA,2022-2023,F2_technical_market,xgboost,0,0.5054298639297485
 2022-01-03,NVDA,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.44258330548821173
 2022-01-04,NVDA,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.5253092096827662
 2022-01-05,NVDA,2022-2023,F3_technical_market_earnings,logistic_regression,1,0.5789507808776075
@@ -31186,7 +31125,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,NVDA,2022-2023,F3_technical_market_earnings,logistic_regression,1,0.45605099983844766
 2023-12-27,NVDA,2022-2023,F3_technical_market_earnings,logistic_regression,1,0.49632164211449914
 2023-12-28,NVDA,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.4441303345794309
-2023-12-29,NVDA,2022-2023,F3_technical_market_earnings,logistic_regression,0,0.4829694429743549
 2022-01-03,NVDA,2022-2023,F3_technical_market_earnings,xgboost,0,0.41181591153144836
 2022-01-04,NVDA,2022-2023,F3_technical_market_earnings,xgboost,0,0.5383158922195435
 2022-01-05,NVDA,2022-2023,F3_technical_market_earnings,xgboost,1,0.5717976689338684
@@ -31687,7 +31625,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2023-12-26,NVDA,2022-2023,F3_technical_market_earnings,xgboost,1,0.5006110072135925
 2023-12-27,NVDA,2022-2023,F3_technical_market_earnings,xgboost,1,0.4920918941497803
 2023-12-28,NVDA,2022-2023,F3_technical_market_earnings,xgboost,0,0.6062262654304504
-2023-12-29,NVDA,2022-2023,F3_technical_market_earnings,xgboost,0,0.4567042291164398
 2024-01-02,AAPL,2024-2025,baseline,constant_train_prevalence,0,0.5288270377733598
 2024-01-03,AAPL,2024-2025,baseline,constant_train_prevalence,0,0.5288270377733598
 2024-01-04,AAPL,2024-2025,baseline,constant_train_prevalence,0,0.5288270377733598
@@ -32189,7 +32126,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,AAPL,2024-2025,baseline,constant_train_prevalence,1,0.5288270377733598
 2025-12-29,AAPL,2024-2025,baseline,constant_train_prevalence,0,0.5288270377733598
 2025-12-30,AAPL,2024-2025,baseline,constant_train_prevalence,0,0.5288270377733598
-2025-12-31,AAPL,2024-2025,baseline,constant_train_prevalence,0,0.5288270377733598
 2024-01-02,AAPL,2024-2025,F1_technical,logistic_regression,0,0.5461429816487369
 2024-01-03,AAPL,2024-2025,F1_technical,logistic_regression,0,0.530547938303705
 2024-01-04,AAPL,2024-2025,F1_technical,logistic_regression,0,0.5291325908824007
@@ -32691,7 +32627,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,AAPL,2024-2025,F1_technical,logistic_regression,1,0.5233486820110858
 2025-12-29,AAPL,2024-2025,F1_technical,logistic_regression,0,0.5163919990709162
 2025-12-30,AAPL,2024-2025,F1_technical,logistic_regression,0,0.52221516708256
-2025-12-31,AAPL,2024-2025,F1_technical,logistic_regression,0,0.5166410055467043
 2024-01-02,AAPL,2024-2025,F1_technical,xgboost,0,0.5185283422470093
 2024-01-03,AAPL,2024-2025,F1_technical,xgboost,0,0.47016921639442444
 2024-01-04,AAPL,2024-2025,F1_technical,xgboost,0,0.6134846806526184
@@ -33193,7 +33128,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,AAPL,2024-2025,F1_technical,xgboost,1,0.40755200386047363
 2025-12-29,AAPL,2024-2025,F1_technical,xgboost,0,0.43084827065467834
 2025-12-30,AAPL,2024-2025,F1_technical,xgboost,0,0.4708760678768158
-2025-12-31,AAPL,2024-2025,F1_technical,xgboost,0,0.39084509015083313
 2024-01-02,AAPL,2024-2025,F2_technical_market,logistic_regression,0,0.5053263822338726
 2024-01-03,AAPL,2024-2025,F2_technical_market,logistic_regression,0,0.5004010275795708
 2024-01-04,AAPL,2024-2025,F2_technical_market,logistic_regression,0,0.5062457787920718
@@ -33695,7 +33629,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,AAPL,2024-2025,F2_technical_market,logistic_regression,1,0.5080836745186477
 2025-12-29,AAPL,2024-2025,F2_technical_market,logistic_regression,0,0.5034135066434038
 2025-12-30,AAPL,2024-2025,F2_technical_market,logistic_regression,0,0.501030194986855
-2025-12-31,AAPL,2024-2025,F2_technical_market,logistic_regression,0,0.4968569890738373
 2024-01-02,AAPL,2024-2025,F2_technical_market,xgboost,0,0.5290055871009827
 2024-01-03,AAPL,2024-2025,F2_technical_market,xgboost,0,0.5364150404930115
 2024-01-04,AAPL,2024-2025,F2_technical_market,xgboost,0,0.5705393552780151
@@ -34197,7 +34130,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,AAPL,2024-2025,F2_technical_market,xgboost,1,0.2965438961982727
 2025-12-29,AAPL,2024-2025,F2_technical_market,xgboost,0,0.4652036428451538
 2025-12-30,AAPL,2024-2025,F2_technical_market,xgboost,0,0.30946868658065796
-2025-12-31,AAPL,2024-2025,F2_technical_market,xgboost,0,0.43201375007629395
 2024-01-02,AAPL,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5178459584633363
 2024-01-03,AAPL,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.4970649625641808
 2024-01-04,AAPL,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5112413757383074
@@ -34699,7 +34631,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,AAPL,2024-2025,F3_technical_market_earnings,logistic_regression,1,0.5020120905145129
 2025-12-29,AAPL,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.4968193889755972
 2025-12-30,AAPL,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.4952288036839061
-2025-12-31,AAPL,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.49169606578095354
 2024-01-02,AAPL,2024-2025,F3_technical_market_earnings,xgboost,0,0.531549334526062
 2024-01-03,AAPL,2024-2025,F3_technical_market_earnings,xgboost,0,0.503197431564331
 2024-01-04,AAPL,2024-2025,F3_technical_market_earnings,xgboost,0,0.562144935131073
@@ -35201,7 +35132,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,AAPL,2024-2025,F3_technical_market_earnings,xgboost,1,0.303660124540329
 2025-12-29,AAPL,2024-2025,F3_technical_market_earnings,xgboost,0,0.4727730453014374
 2025-12-30,AAPL,2024-2025,F3_technical_market_earnings,xgboost,0,0.32930219173431396
-2025-12-31,AAPL,2024-2025,F3_technical_market_earnings,xgboost,0,0.45976725220680237
 2024-01-02,MSFT,2024-2025,baseline,constant_train_prevalence,0,0.5225788128372622
 2024-01-03,MSFT,2024-2025,baseline,constant_train_prevalence,0,0.5225788128372622
 2024-01-04,MSFT,2024-2025,baseline,constant_train_prevalence,0,0.5225788128372622
@@ -35703,7 +35633,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,MSFT,2024-2025,baseline,constant_train_prevalence,0,0.5225788128372622
 2025-12-29,MSFT,2024-2025,baseline,constant_train_prevalence,1,0.5225788128372622
 2025-12-30,MSFT,2024-2025,baseline,constant_train_prevalence,0,0.5225788128372622
-2025-12-31,MSFT,2024-2025,baseline,constant_train_prevalence,0,0.5225788128372622
 2024-01-02,MSFT,2024-2025,F1_technical,logistic_regression,0,0.5511689967258145
 2024-01-03,MSFT,2024-2025,F1_technical,logistic_regression,0,0.5523888112580155
 2024-01-04,MSFT,2024-2025,F1_technical,logistic_regression,0,0.56296642710855
@@ -36205,7 +36134,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,MSFT,2024-2025,F1_technical,logistic_regression,0,0.5290514836743815
 2025-12-29,MSFT,2024-2025,F1_technical,logistic_regression,1,0.5363605961621181
 2025-12-30,MSFT,2024-2025,F1_technical,logistic_regression,0,0.533235863509166
-2025-12-31,MSFT,2024-2025,F1_technical,logistic_regression,0,0.5450038714605311
 2024-01-02,MSFT,2024-2025,F1_technical,xgboost,0,0.6247131824493408
 2024-01-03,MSFT,2024-2025,F1_technical,xgboost,0,0.5995083451271057
 2024-01-04,MSFT,2024-2025,F1_technical,xgboost,0,0.5561985969543457
@@ -36707,7 +36635,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,MSFT,2024-2025,F1_technical,xgboost,0,0.6161193251609802
 2025-12-29,MSFT,2024-2025,F1_technical,xgboost,1,0.5480759143829346
 2025-12-30,MSFT,2024-2025,F1_technical,xgboost,0,0.5751662254333496
-2025-12-31,MSFT,2024-2025,F1_technical,xgboost,0,0.6126401424407959
 2024-01-02,MSFT,2024-2025,F2_technical_market,logistic_regression,0,0.5389458707380467
 2024-01-03,MSFT,2024-2025,F2_technical_market,logistic_regression,0,0.5446224350242347
 2024-01-04,MSFT,2024-2025,F2_technical_market,logistic_regression,0,0.5656981032123478
@@ -37209,7 +37136,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,MSFT,2024-2025,F2_technical_market,logistic_regression,0,0.5430522538864843
 2025-12-29,MSFT,2024-2025,F2_technical_market,logistic_regression,1,0.566046605785195
 2025-12-30,MSFT,2024-2025,F2_technical_market,logistic_regression,0,0.5546477866547969
-2025-12-31,MSFT,2024-2025,F2_technical_market,logistic_regression,0,0.5537821802695564
 2024-01-02,MSFT,2024-2025,F2_technical_market,xgboost,0,0.583114504814148
 2024-01-03,MSFT,2024-2025,F2_technical_market,xgboost,0,0.5182904005050659
 2024-01-04,MSFT,2024-2025,F2_technical_market,xgboost,0,0.6496897339820862
@@ -37711,7 +37637,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,MSFT,2024-2025,F2_technical_market,xgboost,0,0.6773152351379395
 2025-12-29,MSFT,2024-2025,F2_technical_market,xgboost,1,0.6157560348510742
 2025-12-30,MSFT,2024-2025,F2_technical_market,xgboost,0,0.6568202376365662
-2025-12-31,MSFT,2024-2025,F2_technical_market,xgboost,0,0.5993838906288147
 2024-01-02,MSFT,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5377097438439511
 2024-01-03,MSFT,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5438986659945949
 2024-01-04,MSFT,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5655776584659027
@@ -38213,7 +38138,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,MSFT,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5453101781446383
 2025-12-29,MSFT,2024-2025,F3_technical_market_earnings,logistic_regression,1,0.5683776674176972
 2025-12-30,MSFT,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5557817160444919
-2025-12-31,MSFT,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5543815179143154
 2024-01-02,MSFT,2024-2025,F3_technical_market_earnings,xgboost,0,0.5391414761543274
 2024-01-03,MSFT,2024-2025,F3_technical_market_earnings,xgboost,0,0.5019079446792603
 2024-01-04,MSFT,2024-2025,F3_technical_market_earnings,xgboost,0,0.6259387135505676
@@ -38715,7 +38639,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,MSFT,2024-2025,F3_technical_market_earnings,xgboost,0,0.6212090253829956
 2025-12-29,MSFT,2024-2025,F3_technical_market_earnings,xgboost,1,0.5413789749145508
 2025-12-30,MSFT,2024-2025,F3_technical_market_earnings,xgboost,0,0.6254449486732483
-2025-12-31,MSFT,2024-2025,F3_technical_market_earnings,xgboost,0,0.5545852780342102
 2024-01-02,NVDA,2024-2025,baseline,constant_train_prevalence,0,0.5265549559784152
 2024-01-03,NVDA,2024-2025,baseline,constant_train_prevalence,1,0.5265549559784152
 2024-01-04,NVDA,2024-2025,baseline,constant_train_prevalence,1,0.5265549559784152
@@ -39217,7 +39140,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,NVDA,2024-2025,baseline,constant_train_prevalence,0,0.5265549559784152
 2025-12-29,NVDA,2024-2025,baseline,constant_train_prevalence,0,0.5265549559784152
 2025-12-30,NVDA,2024-2025,baseline,constant_train_prevalence,0,0.5265549559784152
-2025-12-31,NVDA,2024-2025,baseline,constant_train_prevalence,1,0.5265549559784152
 2024-01-02,NVDA,2024-2025,F1_technical,logistic_regression,0,0.5157865311585828
 2024-01-03,NVDA,2024-2025,F1_technical,logistic_regression,1,0.5051800367833889
 2024-01-04,NVDA,2024-2025,F1_technical,logistic_regression,1,0.495653640338336
@@ -39719,7 +39641,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,NVDA,2024-2025,F1_technical,logistic_regression,0,0.6148142517847042
 2025-12-29,NVDA,2024-2025,F1_technical,logistic_regression,0,0.6137199708125942
 2025-12-30,NVDA,2024-2025,F1_technical,logistic_regression,0,0.5842070977829755
-2025-12-31,NVDA,2024-2025,F1_technical,logistic_regression,1,0.5719997698687697
 2024-01-02,NVDA,2024-2025,F1_technical,xgboost,0,0.5701045393943787
 2024-01-03,NVDA,2024-2025,F1_technical,xgboost,1,0.5981476306915283
 2024-01-04,NVDA,2024-2025,F1_technical,xgboost,1,0.5273672938346863
@@ -40221,7 +40142,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,NVDA,2024-2025,F1_technical,xgboost,0,0.7089253067970276
 2025-12-29,NVDA,2024-2025,F1_technical,xgboost,0,0.6930837631225586
 2025-12-30,NVDA,2024-2025,F1_technical,xgboost,0,0.6706849932670593
-2025-12-31,NVDA,2024-2025,F1_technical,xgboost,1,0.6642908453941345
 2024-01-02,NVDA,2024-2025,F2_technical_market,logistic_regression,0,0.49876151954936054
 2024-01-03,NVDA,2024-2025,F2_technical_market,logistic_regression,1,0.5275688531947689
 2024-01-04,NVDA,2024-2025,F2_technical_market,logistic_regression,1,0.493978204173305
@@ -40723,7 +40643,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,NVDA,2024-2025,F2_technical_market,logistic_regression,0,0.6384436946991059
 2025-12-29,NVDA,2024-2025,F2_technical_market,logistic_regression,0,0.6479350577199857
 2025-12-30,NVDA,2024-2025,F2_technical_market,logistic_regression,0,0.617867998403099
-2025-12-31,NVDA,2024-2025,F2_technical_market,logistic_regression,1,0.5980668810485252
 2024-01-02,NVDA,2024-2025,F2_technical_market,xgboost,0,0.5518090128898621
 2024-01-03,NVDA,2024-2025,F2_technical_market,xgboost,1,0.5794491767883301
 2024-01-04,NVDA,2024-2025,F2_technical_market,xgboost,1,0.5646952986717224
@@ -41225,7 +41144,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,NVDA,2024-2025,F2_technical_market,xgboost,0,0.6458179950714111
 2025-12-29,NVDA,2024-2025,F2_technical_market,xgboost,0,0.6527711153030396
 2025-12-30,NVDA,2024-2025,F2_technical_market,xgboost,0,0.6508665680885315
-2025-12-31,NVDA,2024-2025,F2_technical_market,xgboost,1,0.616643488407135
 2024-01-02,NVDA,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.5002533191586526
 2024-01-03,NVDA,2024-2025,F3_technical_market_earnings,logistic_regression,1,0.526847179172123
 2024-01-04,NVDA,2024-2025,F3_technical_market_earnings,logistic_regression,1,0.4945145062581324
@@ -41727,7 +41645,6 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,NVDA,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.6458435910835176
 2025-12-29,NVDA,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.6549614252096017
 2025-12-30,NVDA,2024-2025,F3_technical_market_earnings,logistic_regression,0,0.6246160193572642
-2025-12-31,NVDA,2024-2025,F3_technical_market_earnings,logistic_regression,1,0.604189510187159
 2024-01-02,NVDA,2024-2025,F3_technical_market_earnings,xgboost,0,0.5713713765144348
 2024-01-03,NVDA,2024-2025,F3_technical_market_earnings,xgboost,1,0.604516327381134
 2024-01-04,NVDA,2024-2025,F3_technical_market_earnings,xgboost,1,0.5999397039413452
@@ -42229,4 +42146,3 @@ Date,Ticker,fold,Feature Set,Model,target_up_next_session,predicted_probability
 2025-12-26,NVDA,2024-2025,F3_technical_market_earnings,xgboost,0,0.6796092391014099
 2025-12-29,NVDA,2024-2025,F3_technical_market_earnings,xgboost,0,0.713019847869873
 2025-12-30,NVDA,2024-2025,F3_technical_market_earnings,xgboost,0,0.7088416218757629
-2025-12-31,NVDA,2024-2025,F3_technical_market_earnings,xgboost,1,0.6341140270233154

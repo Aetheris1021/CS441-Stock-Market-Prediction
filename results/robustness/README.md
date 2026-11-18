@@ -20,11 +20,11 @@ Four two-year validation windows are used: 2018–2019, 2020–2021, 2022–2023
 
 The canonical XGBoost predictions were regenerated from scratch with the fixed configuration documented in `notebooks/03_baselines_and_boosted_trees.ipynb`. The previous XGBoost predictions are preserved in `legacy_xgboost_predictions.csv`; the current predictions are in `xgboost_primary_predictions_current.csv`. The current feature-panel hash, package versions, split dates, and parameters are in `xgboost_primary_regeneration_metadata.json`.
 
-The 2024–2025 validation audit now matches the saved canonical predictions exactly for all three feature sets (1,506 rows per feature set, zero label mismatches, zero XGBoost probability difference). This verifies that the current pipeline can reproduce the regenerated result in the recorded environment. The older archived run has no environment metadata, so its original discrepancy remains unattributed. The held-out 2026 test was scored using the frozen configuration for reporting and was not used for tuning or model selection.
+The 2024–2025 validation audit now matches the saved canonical predictions exactly for all three feature sets (1,503 rows per feature set, 501 per ticker; zero label mismatches and zero XGBoost probability difference). This verifies that the current pipeline can reproduce the regenerated result in the recorded environment. The older archived run has no environment metadata, so its original discrepancy remains unattributed. The held-out 2026 test was scored using the frozen configuration for reporting and was not used for tuning or model selection.
 
 ## Validation reproduction audit
 
-`validation_reproduction_audit.csv` compares the saved canonical validation predictions against a fresh fit using the primary notebook's fixed split and preprocessing. All six Logistic Regression/XGBoost feature-set groups have 1,506 matched rows and zero label mismatches. XGBoost probabilities match exactly; Logistic Regression matches to floating-point precision. The old saved XGBoost rows remain separately available in `legacy_xgboost_predictions.csv`. The 2026 test rows are not included in this validation reproduction audit.
+`validation_reproduction_audit.csv` compares the saved canonical validation predictions against a fresh fit using the primary notebook's fixed split and preprocessing. All six Logistic Regression/XGBoost feature-set groups have 1,503 matched rows and zero label mismatches. XGBoost probabilities match exactly; Logistic Regression matches to floating-point precision. The old saved XGBoost rows remain separately available in `legacy_xgboost_predictions.csv`. The 2026 test rows are not included in this validation reproduction audit.
 
 ## Repeated XGBoost validation fits
 

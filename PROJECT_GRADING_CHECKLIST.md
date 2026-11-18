@@ -17,7 +17,7 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - [x] XGBoost with documented estimator count, depth, learning rate, subsampling, and regularization settings.
 - [x] Small regularized LSTM added as a controlled comparison; it does not show a stable advantage and is documented as such.
 - [x] Small regularized GRU added as a lightweight sequence-model comparison under the same split and feature setup.
-- [x] Equal-weight and validation-selected XGBoost/GRU probability blends tested as secondary ensemble analysis.
+- [x] Equal-weight and validation-selected XGBoost/GRU blends tested; an equal-weight XGBoost/LSTM blend is also reported as exploratory.
 - [ ] Final report must explain training procedure, hyperparameters, and model-selection policy.
 
 ## 3. Data — 40 points
@@ -29,13 +29,14 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - [x] Labels constructed from adjusted closing prices and next trading sessions.
 - [x] Point-in-time earnings mapping audited; pre-2010 out-of-calendar reports excluded from both feature panels.
 - [x] URL normalization, duplicate control, company entity filtering, Tone parsing, and manual relevance review.
-- [x] Feature panel and provenance-oriented raw/processed files saved in the repository.
+- [x] Feature panel and provenance-oriented files generated locally; raw and processed data are gitignored, so the report must provide a clear data description/access path.
 - [x] Representative GDELT coverage expanded across 21 dates from 2015–2025; 2020 archive gaps are documented.
 - [x] Final report describes collection dates, coverage limits, raw/processed data paths, and the configured GitHub code link.
 
 ## 4. Experiments and Analysis — 40 points
 
 - [x] Chronological train/validation/test split is frozen.
+- [x] Six split-boundary targets whose next-session labels fell beyond the train/validation cutoff are purged and recorded in the audit output.
 - [x] Split consistency audit confirms models use the same validation/test date sets.
 - [x] Log loss, Brier score, accuracy, F1, and ROC-AUC are computed where defined.
 - [x] Feature ablations F1/F2/F3 are implemented.

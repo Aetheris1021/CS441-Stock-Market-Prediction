@@ -56,7 +56,9 @@
 - Primary probability metric: log loss. Additional metrics: Brier score, accuracy, F1, ROC-AUC where defined, reliability/calibration plots. Assess significance with paired/time-series-aware analysis, e.g. block bootstrap for loss differences; don't treat overlapping stock-days as independent.
 - Do not optimize directly on the held-out test set. No profit claims without rigorous trading simulation/costs.
 
-## Current progress — verified from uploaded `01_data_feasibility(1).ipynb` (2026-11-17)
+## Historical feasibility checkpoint — uploaded notebook verified 2026-11-17
+
+The following bullets record the state at the original feasibility checkpoint. They are not the current project status; see the 2026-11-18 modeling update below.
 
 - Git repository was previously initialized and pushed; Codex should verify the **local** Git status and remote before touching anything.
 - Python environment: `~/venvs/ml`; VS Code Jupyter kernel `Python (ML)`.
@@ -64,20 +66,18 @@
 - Alpha Vantage `EARNINGS`: AAPL 123 reports (from 1996-04-17), MSFT 123 (from 1996-04-18), NVDA 111 (from 1999-05-18). The displayed coverage table shows 4 report entries per year for all three tickers in 2010–2025. Missing estimated EPS: AAPL ~8.13%, MSFT 0%, NVDA ~0.90% in the displayed overall quality summary.
 - A notebook cell printed paths after saving local CSVs under `data/raw/earnings/{TICKER}_earnings.csv`; Codex must verify these files actually exist in the local repository before relying on them. Note NVDA's latest shown report date is 2026-11-17, so verify publication status before using any data as of a prior cutoff.
 - GDELT historical GKG 2.1 four-snapshot test for 2023-11-15 has displayed successful results: 00:00 UTC 2,113 rows, 06:00 1,360, 12:00 1,506, 18:00 2,489; total 7,468 records and 7,468 distinct `DocumentIdentifier` values across **these four snapshots**, not a full day.
-- Earlier one-snapshot naive `Organizations` regex matched 1 article per company (AAPL, MSFT, NVDA); this does **not** assess ticker coverage across the new 7,468-record sample. Company matching accuracy, duplicate coverage, `V2Tone` extraction quality and cross-date sampling remain outstanding.
+- At that checkpoint, the earlier one-snapshot naive `Organizations` regex matched 1 article per company (AAPL, MSFT, NVDA), and follow-up coverage checks were still open. Subsequent representative-date matching, duplicate/Tone checks, and false-positive review are documented in the news analysis notebook.
 - GDELT DOC API returned HTTP 429 with a server message limiting requests to one every five seconds; historical GKG archive ZIPs are the planned data source. The archives do not guarantee available headline/full text for FinBERT.
 - The notebook has some older duplicate setup (e.g. earlier `columns` declaration); inspect for consistent identifiers and re-run safety without indiscriminately deleting analysis.
-- No feature engineering, price/market ingestion pipeline, model training or final test evaluation has been demonstrated yet.
+- The earlier feasibility-stage status above is historical and has been superseded by completed feature engineering, daily panel construction, model comparisons, and held-out 2026 evaluation.
 
-## Immediate next tasks — in order
+## Current verified modeling status — 2026-11-18
 
-1. Read this file and inspect local repository status, files, and the **latest local** `notebooks/01_data_feasibility.ipynb`. Summarize findings first; do not modify any files without the user's approval.
-2. Verify whether exported earnings CSVs exist, whether initialization/variable names are coherent, and whether a restart followed by necessary non-network cells succeeds. Do not rerun Alpha Vantage calls if CSVs already exist.
-3. Complete the **four-snapshot GDELT company coverage** for AAPL/MSFT/NVDA: count distinct document URLs per ticker, examine overlap and duplicates, extract numeric `V2Tone`, show distributions and missingness. Start with the existing in-memory sample or cached files when available; if the kernel has restarted and no sample is cached, request approval before redownloading.
-4. Manually review a small sample of matched article URLs for company relevance and false positives. Distinguish general article tone from ticker-specific sentiment.
-5. Once the sample is assessed, propose sparse historical-day coverage checks across multiple years, with rough download volume estimates before any bulk acquisition.
-6. Design point-in-time earnings/news availability and trading-calendar alignment. No use of unpublished earnings or future news. Treat `reportedDate` and `reportTime` carefully.
-7. Only after feasibility is established, propose the stock/market download pipeline, feature sets, chronological validation/test splits, and model experiments. Do not start training yet.
+- Daily panel: 4,245 trading-session rows and 4,244 next-session labels per target, covering 2010-01-04 through 2026-11-17. The primary test cutoff is 2026-11-16, with 220 realized test labels per ticker verified against 2026-11-17.
+- Primary chronological split purges any target whose next-session label is realized after the split cutoff. Six rows are excluded as supervised targets: 2023-12-29 and 2025-12-31 for each ticker. Counts: 10,563 train rows, 1,503 validation rows (501 per ticker), and 660 test rows.
+- Primary Logistic Regression/XGBoost, LSTM/GRU, ensemble, pooled, enhanced-feature and cached SEC analyses have been regenerated with this boundary rule. XGBoost validation refit and five-repeat audits reproduce saved results exactly.
+- News remains sparse, not a daily information source: 12 rows in the main panel have news availability; the representative-date ablation contains 62 ticker-session rows across 21 dates. Earnings and SEC are event-based.
+- The next project work is report/video completion and final course rubric verification. Do not start bulk data collection, change the held-out test, or push without explicit user authorization.
 
 ## Preferred working style
 

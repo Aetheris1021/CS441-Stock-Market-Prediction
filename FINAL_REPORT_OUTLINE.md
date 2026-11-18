@@ -65,6 +65,8 @@ The project downloads raw sources and constructs its own labels and evaluation r
 
 Market data covers 2010-01-04 through 2026-11-17. Each target ticker has 4,245 trading rows and 4,244 realized labels. Earnings coverage contains 357 records across the three tickers. GDELT representative-date tests cover 21 dates from 2015–2025 and produce 62 matched ticker-session rows; coverage remains sparse and uneven, so F4 is exploratory rather than a full daily news model. SEC EDGAR is used separately as an official-event robustness source.
 
+The primary model panel is daily by **trading session**, not by calendar day: F1/F2/F3 tabular models use each eligible ticker-session from the 2010–2026 panel. A six-row boundary purge removes three 2023-12-29 labels that resolve in 2024 and three 2025-12-31 labels that resolve in 2026. The resulting primary split has 10,563 training rows, 1,503 validation rows (501 per ticker), and 660 held-out test rows (220 per ticker). News is not daily: only 12 ticker-session rows in the main panel have news available, while the separate matched-date news ablation has 62 rows over 21 dates. Earnings and SEC features are event-based and are absent on most sessions.
+
 ## 4. Experiments and Analysis
 
 ### Metrics
@@ -88,15 +90,15 @@ The current models do not show a stable improvement over the constant-probabilit
 
 | Model / feature set | Log loss | Accuracy | ROC-AUC |
 |---|---:|---:|---:|
-| Constant training prevalence | 0.6942 | 0.5015 | not applicable |
-| Logistic Regression / F1 | 0.7079 | 0.4909 | 0.5055 |
-| XGBoost / F1 | 0.6893 | 0.5530 | 0.5745 |
-| Small LSTM / F1 | 0.6980 | 0.5182 | 0.5169 |
-| Small GRU / F1 | 0.6906 | 0.5242 | 0.5454 |
+| Constant training prevalence | 0.6942 | 0.5015 | 0.5000 |
+| Logistic Regression / F1 | 0.7076 | 0.4894 | 0.5049 |
+| XGBoost / F1 | 0.6927 | 0.5409 | 0.5663 |
+| Small LSTM / F1 | 0.6945 | 0.5076 | 0.5104 |
+| Small GRU / F1 | 0.7015 | 0.4924 | 0.4860 |
 
-Values are macro-averages of the per-ticker metrics in `results/report/final_primary_model_table.csv`; ROC-AUC is averaged across tickers, and the held-out test contains 220 rows per ticker. The exploratory equal-weight XGBoost/GRU blend has pooled test log loss 0.6860 and accuracy 0.5621 (its pooled ROC-AUC is 0.5732). Its validation log loss (0.6978) is worse than the constant baseline, so it is not treated as a selected model. The pooled blend ROC-AUC should not be compared directly with the macro-averaged per-ticker ROC-AUC values in the table.
+Values are macro-averages of the per-ticker metrics in `results/report/final_primary_model_table.csv`; ROC-AUC is averaged across tickers, and the held-out test contains 220 rows per ticker. The exploratory equal-weight XGBoost/LSTM blend has pooled test log loss 0.6890 and accuracy 0.5515 (pooled ROC-AUC 0.5580). Its validation log loss (0.6968) is worse than the constant baseline (0.6900), so it is not treated as a selected model. The pooled blend ROC-AUC should not be compared directly with the macro-averaged per-ticker ROC-AUC values in the table.
 
-The best individual ticker result among the primary per-ticker XGBoost models is AAPL with F1 XGBoost, with test log loss about 0.6708 and accuracy 0.6000. This is not sufficient evidence of a general advantage.
+The best individual ticker result among the primary per-ticker XGBoost models is AAPL with F1 XGBoost, with test log loss 0.6728 and accuracy 0.5773. This is not sufficient evidence of a general advantage.
 
 Additional analyses include per-ticker results, volatility-regime summaries, validation-fitted probability calibration, a matched-date GDELT news ablation, a SEC official-event robustness ablation, and an enhanced-feature ablation. The enhanced feature set produces only a small validation improvement for XGBoost and no test improvement. F1 is the simpler daily tabular reference; F3 is reported as an earnings ablation, with additional caution because historical vendor vintages are unavailable. These analyses do not establish a reliable predictive edge.
 
