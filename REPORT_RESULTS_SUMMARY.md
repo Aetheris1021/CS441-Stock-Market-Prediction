@@ -17,14 +17,14 @@ This is a working summary for the final report. It records the current results w
 
 ## Current aggregate results
 
-Mean metrics across the three target stocks:
+Primary model metrics below are macro-averages of per-ticker metrics across AAPL, MSFT, and NVDA. ROC-AUC is computed separately per ticker before averaging. The ensemble row reports pooled metrics across all ticker-day predictions; its ROC-AUC uses pooled predictions and is not directly comparable to the macro-averaged per-ticker ROC-AUC values in the other rows.
 
 | Split | Feature set | Model | Log loss | Brier | Accuracy | ROC-AUC |
 |---|---|---|---:|---:|---:|---:|
 | Validation | F1 technical | XGBoost | 0.7035 | 0.2549 | 0.5120 | 0.4973 |
 | Validation | F2 technical + market | Logistic Regression | 0.7095 | 0.2576 | 0.5073 | 0.5026 |
 | Validation | F3 + earnings | XGBoost | 0.7001 | 0.2533 | 0.5146 | 0.5083 |
-| Test | F1 technical | XGBoost | 0.6893 | 0.2481 | 0.5530 | 0.5694 |
+| Test | F1 technical | XGBoost | 0.6893 | 0.2481 | 0.5530 | 0.5745 |
 | Test | F2 technical + market | XGBoost | 0.7017 | 0.2539 | 0.5379 | 0.5512 |
 | Test | F3 + earnings | XGBoost | 0.7059 | 0.2559 | 0.5152 | 0.5303 |
 | Validation | F1 technical | Small LSTM | 0.6948 | 0.2509 | 0.5060 | 0.4933 |

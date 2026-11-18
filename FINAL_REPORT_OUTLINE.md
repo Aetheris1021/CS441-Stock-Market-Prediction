@@ -90,11 +90,11 @@ The current models do not show a stable improvement over the constant-probabilit
 |---|---:|---:|---:|
 | Constant training prevalence | 0.6942 | 0.5015 | not applicable |
 | Logistic Regression / F1 | 0.7079 | 0.4909 | 0.5055 |
-| XGBoost / F1 | 0.6893 | 0.5530 | 0.5694 |
+| XGBoost / F1 | 0.6893 | 0.5530 | 0.5745 |
 | Small LSTM / F1 | 0.6980 | 0.5182 | 0.5169 |
 | Small GRU / F1 | 0.6906 | 0.5242 | 0.5454 |
 
-Values are macro-averages of the per-ticker metrics in `results/report/final_primary_model_table.csv`; the held-out test contains 220 rows per ticker. The exploratory equal-weight XGBoost/GRU blend has pooled test log loss 0.6860 and accuracy 0.5621, but its validation log loss (0.6978) is worse than the constant baseline, so it is not treated as a selected model.
+Values are macro-averages of the per-ticker metrics in `results/report/final_primary_model_table.csv`; ROC-AUC is averaged across tickers, and the held-out test contains 220 rows per ticker. The exploratory equal-weight XGBoost/GRU blend has pooled test log loss 0.6860 and accuracy 0.5621 (its pooled ROC-AUC is 0.5732). Its validation log loss (0.6978) is worse than the constant baseline, so it is not treated as a selected model. The pooled blend ROC-AUC should not be compared directly with the macro-averaged per-ticker ROC-AUC values in the table.
 
 The best individual ticker result among the primary per-ticker XGBoost models is AAPL with F1 XGBoost, with test log loss about 0.6708 and accuracy 0.6000. This is not sufficient evidence of a general advantage.
 
