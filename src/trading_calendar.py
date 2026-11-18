@@ -32,7 +32,11 @@ def map_to_next_trading_session(
         result_index = pd.RangeIndex(1)
     else:
         candidate_index = pd.DatetimeIndex(cast(Any, parsed_dates))
-        result_index = dates.index if isinstance(dates, pd.Series) else pd.RangeIndex(len(candidate_index))
+        result_index = (
+            dates.index
+            if isinstance(dates, pd.Series)
+            else pd.RangeIndex(len(candidate_index))
+        )
     if candidate_index.tz is not None:
         candidate_index = candidate_index.tz_localize(None)
     candidate_index = candidate_index.normalize()
@@ -40,7 +44,9 @@ def map_to_next_trading_session(
     result = pd.Series(pd.NaT, index=result_index, dtype="datetime64[ns]")
     valid_positions = [
         index
-        for index, (is_missing, position) in enumerate(zip(candidate_index.isna(), positions))
+        for index, (is_missing, position) in enumerate(
+            zip(candidate_index.isna(), positions)
+        )
         if not bool(is_missing) and position < len(session_index)
     ]
     if valid_positions:

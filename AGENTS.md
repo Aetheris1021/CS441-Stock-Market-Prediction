@@ -1,6 +1,7 @@
 # CS 441 Final Project — Codex Handoff and Repository Instructions
 
 ## Project identity
+
 - Course: UIUC CS 441 Applied Machine Learning, Fall 2026.
 - Repository: `CS441-Stock-Market-Prediction`.
 - Local repository: `/Users/dinghaoyang/Documents/UIUC/CS441/Final-Project`.
@@ -11,6 +12,7 @@
 - Proposal originally named Logistic Regression and LSTM; instructor feedback recommended a trivial majority-class baseline and gradient-boosted trees, and cautioned about limited daily samples and overfitting.
 
 ## Required course constraints
+
 - Final evaluation data must be **collected/curated by the student for this application**, not a ready-made ML benchmark/Kaggle test set. Raw market/filing/news feeds are acceptable inputs if we construct labels and evaluation ourselves.
 - Compare approaches quantitatively; report results with tables/plots and discuss statistical significance appropriately.
 - Final report must include valid code link, data link or description, acknowledgements, and group contributions.
@@ -19,11 +21,13 @@
 - Avoid claiming that 65% next-day directional accuracy is an achievable or necessary threshold. Report honest performance, including weak or negative results.
 
 ## Research questions
+
 1. How do majority-class, Logistic Regression, XGBoost/gradient-boosted trees, and LSTM compare for next-day price-movement probability prediction?
 2. Do technical indicators, market context, earnings features, and news sentiment add incremental predictive value?
 3. Are probability predictions calibrated and model differences statistically credible? How do results vary by stock or market regime?
 
 ## Proposed data and features
+
 - Individual stock OHLCV for `AAPL`, `MSFT`, `NVDA` from Yahoo Finance/yfinance.
 - Context features from `SPY`, `QQQ`, `TLT`, and `^VIX`.
 - Technical features: lagged returns, price-range ratios, moving-average ratios, RSI, MACD, rolling volatility, volume ratios. Avoid using unadjusted price levels indiscriminately.
@@ -33,6 +37,7 @@
 - Preserve source provenance, availability timestamps and extraction dates. Company name regex matches are noisy and need manual precision checks; prevent duplicates across GKG snapshots.
 
 ## Prediction and leakage controls
+
 - Define `y_{ticker,t} = 1` iff the chosen, consistently adjusted closing price at the **next trading session** exceeds the current session's adjusted closing price; otherwise 0.
 - Specify exact prediction cutoff (initial assumption: **at/after US market close on date t** with only then-public information). Reconcile after-hours earnings/news carefully: after-market releases are not automatically available at the closing cutoff.
 - Use data available as of prediction time only. For earnings, the `reportedDate` and `reportTime` need verification; historical vendor revisions and undated analyst estimates may make some seemingly available features unsafe.
@@ -41,6 +46,7 @@
 - Keep chronological/purged evaluation as appropriate; document split boundaries and avoid target leakage at adjacent boundaries.
 
 ## Models and evaluation
+
 - Trivial majority-label classifier for directional accuracy. Also use a constant probability equal to *training* positive prevalence as the probabilistic null baseline.
 - Logistic Regression (linear baseline).
 - XGBoost or comparable gradient-boosted trees (tabular nonlinear model).
@@ -51,6 +57,7 @@
 - Do not optimize directly on the held-out test set. No profit claims without rigorous trading simulation/costs.
 
 ## Current progress — verified from uploaded `01_data_feasibility(1).ipynb` (2026-11-17)
+
 - Git repository was previously initialized and pushed; Codex should verify the **local** Git status and remote before touching anything.
 - Python environment: `~/venvs/ml`; VS Code Jupyter kernel `Python (ML)`.
 - Latest shared notebook contains 12 code cells. The first cell consolidates imports, project directories, Alpha Vantage key loading, ticker configuration, 27 `GKG_COLUMNS`, and API URLs. Its output metadata oddly contains the four-snapshot result despite a null execution count: do not use cell order/metadata as proof of a fresh end-to-end run; inspect local code and rerun only what is needed.
@@ -63,6 +70,7 @@
 - No feature engineering, price/market ingestion pipeline, model training or final test evaluation has been demonstrated yet.
 
 ## Immediate next tasks — in order
+
 1. Read this file and inspect local repository status, files, and the **latest local** `notebooks/01_data_feasibility.ipynb`. Summarize findings first; do not modify any files without the user's approval.
 2. Verify whether exported earnings CSVs exist, whether initialization/variable names are coherent, and whether a restart followed by necessary non-network cells succeeds. Do not rerun Alpha Vantage calls if CSVs already exist.
 3. Complete the **four-snapshot GDELT company coverage** for AAPL/MSFT/NVDA: count distinct document URLs per ticker, examine overlap and duplicates, extract numeric `V2Tone`, show distributions and missingness. Start with the existing in-memory sample or cached files when available; if the kernel has restarted and no sample is cached, request approval before redownloading.
@@ -72,6 +80,7 @@
 7. Only after feasibility is established, propose the stock/market download pipeline, feature sets, chronological validation/test splits, and model experiments. Do not start training yet.
 
 ## Preferred working style
+
 - Communicate in **Chinese**, with English technical names, formulas and code when useful.
 - Work incrementally; explain each substantive change and why. For potentially expensive API calls, new dependencies, bulk downloads, destructive operations, or pushing to GitHub, first explain the scope and seek approval.
 - Do not invent success results, numeric metrics, sources, availability claims, or missing local files.

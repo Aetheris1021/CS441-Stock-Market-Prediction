@@ -27,10 +27,11 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - [x] GDELT GKG archives downloaded and cached for feasibility/sparse-date tests.
 - [x] SEC EDGAR submissions collected for point-in-time official-event feasibility and alignment.
 - [x] Labels constructed from adjusted closing prices and next trading sessions.
+- [x] Point-in-time earnings mapping audited; pre-2010 out-of-calendar reports excluded from both feature panels.
 - [x] URL normalization, duplicate control, company entity filtering, Tone parsing, and manual relevance review.
 - [x] Feature panel and provenance-oriented raw/processed files saved in the repository.
 - [x] Representative GDELT coverage expanded across 21 dates from 2015–2025; 2020 archive gaps are documented.
-- [ ] Final report must describe collection dates, coverage limits, and data links/descriptions.
+- [x] Final report describes collection dates, coverage limits, raw/processed data paths, and the configured GitHub code link.
 
 ## 4. Experiments and Analysis — 40 points
 
@@ -46,8 +47,10 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 - [x] Per-ticker test, volatility-regime, calibration, news-ablation, and SEC-ablation tables generated.
 - [x] Enhanced-feature ablation metrics and data-quality audit generated.
 - [x] Block-bootstrap loss differences against the constant baseline generated.
-- [ ] Add final tables/plots to the report and explain uncertainty without treating ticker-days as fully independent.
-- [ ] Freeze the final 2026 cutoff and document that all test labels were realized.
+- [x] Four expanding walk-forward validation folds added with next-session label purging at each training cutoff.
+- [x] Joint 20-session date-block bootstrap added, resampling all three stocks together by date.
+- [x] Add report-ready model, per-ticker, ablation, calibration, and block-bootstrap tables plus the validation reliability plot; explain uncertainty without treating ticker-days as independent.
+- [x] Freeze the final 2026 cutoff and document that all test labels were realized (2026-11-16 cutoff; 2026-11-17 next-session close verified for all 660 rows).
 
 ## 5. Video — 30 points
 
@@ -60,8 +63,8 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 
 ## Checklist deductions to avoid
 
-- [ ] Include a valid code link.
-- [ ] Include a data link or detailed data description.
+- [ ] The configured GitHub code URL is in the report; verify that course evaluators can access the repository.
+- [x] Include a detailed data description and repository paths in the report.
 - [ ] Include acknowledgements.
 - [ ] Include group members and contribution breakdown.
 - [ ] Do not use a benchmark/Kaggle dataset as the final evaluation set.

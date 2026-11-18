@@ -1,0 +1,4 @@
+Ticker,source_records,pre_market_records,post_market_records,missing_or_unrecognized_report_time,records_mapped_to_calendar,records_before_calendar_start,records_after_test_cutoff,mapped_post_market_same_day_violations,duplicate_ticker_session_events,mapped_feature_rows,feature_panel_mapping_matches,feature_panel_mapping_mismatches,unexpected_feature_panel_event_rows,missing_feature_panel_event_rows,strict_feature_panel_mapping_matches,strict_feature_panel_mapping_mismatches,unexpected_strict_feature_event_rows,missing_strict_feature_event_rows
+AAPL,123,21,102,0,68,55,0,0,0,68,68,0,0,0,68,0,0,0
+MSFT,123,26,97,0,68,55,0,0,0,68,68,0,0,0,68,0,0,0
+NVDA,111,62,49,0,67,43,1,0,0,67,67,0,0,0,67,0,0,0

@@ -14,12 +14,33 @@ from urllib.parse import urlsplit, urlunsplit
 import pandas as pd
 
 GKG_COLUMNS = [
-    "GKGRECORDID", "DATE", "SourceCollectionIdentifier", "SourceCommonName",
-    "DocumentIdentifier", "Counts", "V2Counts", "Themes", "V2Themes",
-    "Locations", "V2Locations", "Persons", "V2Persons", "Organizations",
-    "V2Organizations", "V2Tone", "Dates", "GCAM", "SharingImage",
-    "RelatedImageEmbeds", "SocialImageEmbeds", "SocialVideoEmbeds",
-    "Quotations", "AllNames", "Amounts", "TranslationInfo", "Extras",
+    "GKGRECORDID",
+    "DATE",
+    "SourceCollectionIdentifier",
+    "SourceCommonName",
+    "DocumentIdentifier",
+    "Counts",
+    "V2Counts",
+    "Themes",
+    "V2Themes",
+    "Locations",
+    "V2Locations",
+    "Persons",
+    "V2Persons",
+    "Organizations",
+    "V2Organizations",
+    "V2Tone",
+    "Dates",
+    "GCAM",
+    "SharingImage",
+    "RelatedImageEmbeds",
+    "SocialImageEmbeds",
+    "SocialVideoEmbeds",
+    "Quotations",
+    "AllNames",
+    "Amounts",
+    "TranslationInfo",
+    "Extras",
 ]
 
 COMPANY_PATTERNS = {
@@ -43,7 +64,13 @@ def normalize_url(value: object) -> str | None:
         return None
     parsed = urlsplit(text)
     return urlunsplit(
-        (parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), parsed.query, "")
+        (
+            parsed.scheme.lower(),
+            parsed.netloc.lower(),
+            parsed.path.rstrip("/"),
+            parsed.query,
+            "",
+        )
     )
 
 
@@ -114,17 +141,23 @@ def write_results(frame: pd.DataFrame, output_dir: Path) -> None:
             exact_variants=("DocumentIdentifier", "nunique"),
             snapshots=(
                 "Snapshot",
-                lambda values: ";".join(sorted({str(value) for value in values.dropna()})),
+                lambda values: ";".join(
+                    sorted({str(value) for value in values.dropna()})
+                ),
             ),
             document_identifiers=(
                 "DocumentIdentifier",
-                lambda values: " || ".join(sorted({str(value) for value in values.dropna()})),
+                lambda values: " || ".join(
+                    sorted({str(value) for value in values.dropna()})
+                ),
             ),
         )
         .reset_index()
     )
     duplicate_rows = duplicate_rows[duplicate_rows["occurrences"] > 1]
-    duplicate_rows.to_csv(output_dir / "normalized_duplicate_documents.csv", index=False)
+    duplicate_rows.to_csv(
+        output_dir / "normalized_duplicate_documents.csv", index=False
+    )
 
     coverage_rows = []
     matched_rows = []
@@ -179,19 +212,32 @@ def write_results(frame: pd.DataFrame, output_dir: Path) -> None:
                 "tone_max": selected["Tone"].max(),
             }
         )
-    pd.DataFrame(coverage_rows).to_csv(output_dir / "company_coverage_tone.csv", index=False)
+    pd.DataFrame(coverage_rows).to_csv(
+        output_dir / "company_coverage_tone.csv", index=False
+    )
 
     matched = pd.concat(matched_rows, ignore_index=True)
-    matched["PotentialFalsePositive"] = matched["Organizations"].fillna("").str.contains(
-        r"(?i)(?:apple daily|apple app|apple store|apple hospitality reit)",
-        regex=True,
-        na=False,
+    matched["PotentialFalsePositive"] = (
+        matched["Organizations"]
+        .fillna("")
+        .str.contains(
+            r"(?i)(?:apple daily|apple app|apple store|apple hospitality reit)",
+            regex=True,
+            na=False,
+        )
     )
     matched[
         [
-            "Ticker", "Snapshot", "SourceCommonName", "DocumentIdentifier",
-            "DocumentNormalized", "Organizations", "V2Organizations", "V2Tone",
-            "Tone", "PotentialFalsePositive",
+            "Ticker",
+            "Snapshot",
+            "SourceCommonName",
+            "DocumentIdentifier",
+            "DocumentNormalized",
+            "Organizations",
+            "V2Organizations",
+            "V2Tone",
+            "Tone",
+            "PotentialFalsePositive",
         ]
     ].to_csv(output_dir / "matched_articles_review.csv", index=False)
 
@@ -204,9 +250,16 @@ def write_results(frame: pd.DataFrame, output_dir: Path) -> None:
     clean_matched = pd.concat(clean_rows, ignore_index=True)
     clean_matched[
         [
-            "Ticker", "MatchType", "Snapshot", "SourceCommonName",
-            "DocumentIdentifier", "DocumentNormalized", "Organizations",
-            "V2Organizations", "V2Tone", "Tone",
+            "Ticker",
+            "MatchType",
+            "Snapshot",
+            "SourceCommonName",
+            "DocumentIdentifier",
+            "DocumentNormalized",
+            "Organizations",
+            "V2Organizations",
+            "V2Tone",
+            "Tone",
         ]
     ].to_csv(output_dir / "clean_entity_matches.csv", index=False)
 
@@ -214,7 +267,12 @@ def write_results(frame: pd.DataFrame, output_dir: Path) -> None:
     overlap["match_pattern"] = overlap.apply(
         lambda row: "+".join(row.index[row].tolist()) or "none", axis=1
     )
-    overlap_summary = overlap["match_pattern"].value_counts().rename_axis("match_pattern").reset_index(name="rows")
+    overlap_summary = (
+        overlap["match_pattern"]
+        .value_counts()
+        .rename_axis("match_pattern")
+        .reset_index(name="rows")
+    )
     overlap_summary.to_csv(output_dir / "company_overlap_patterns.csv", index=False)
 
     report = [

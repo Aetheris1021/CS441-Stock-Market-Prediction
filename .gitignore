@@ -5,6 +5,7 @@ __pycache__/
 venv/
 .env
 .ipynb_checkpoints/
+.ruff_cache/
 
 # macOS
 .DS_Store

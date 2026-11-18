@@ -8,6 +8,7 @@
 - Tone is the first numeric component of `V2Tone` and represents general article tone.
 
 Generated tables:
+
 - `snapshot_summary.csv`
 - `normalized_duplicate_documents.csv`
 - `company_coverage_tone.csv`

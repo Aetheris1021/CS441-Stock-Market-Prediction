@@ -1,0 +1,7 @@
+Feature Set,Model,current_rows,saved_validation_rows,matched_rows,current_only_rows,saved_only_rows,target_mismatches,saved_log_loss,current_log_loss,mean_abs_probability_difference,max_abs_probability_difference
+F1_technical,logistic_regression,1506,1506,1506,0,0,0,0.7125893316961885,0.7125893316961885,0.0,0.0
+F1_technical,xgboost,1506,1506,1506,0,0,0,0.703541799541538,0.703541799541538,0.0,0.0
+F2_technical_market,logistic_regression,1506,1506,1506,0,0,0,0.7094996499026865,0.7094996499026865,0.0,0.0
+F2_technical_market,xgboost,1506,1506,1506,0,0,0,0.7044681392712263,0.7044681392712263,0.0,0.0
+F3_technical_market_earnings,logistic_regression,1506,1506,1506,0,0,0,0.7108974334082937,0.7108974334082937,0.0,0.0
+F3_technical_market_earnings,xgboost,1506,1506,1506,0,0,0,0.7001132985505748,0.7001132985505748,0.0,0.0

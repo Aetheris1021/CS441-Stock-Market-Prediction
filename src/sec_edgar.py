@@ -26,12 +26,16 @@ def parse_submissions(payload: dict[str, Any], ticker: str, cik: str) -> pd.Data
         else [""] * len(frame)
     )
     acceptance_times = (
-        cast(list[str], frame["acceptanceDateTime"].astype("string").fillna("").tolist())
+        cast(
+            list[str], frame["acceptanceDateTime"].astype("string").fillna("").tolist()
+        )
         if "acceptanceDateTime" in frame
         else [""] * len(frame)
     )
     frame["filingDate"] = pd.to_datetime(filing_dates, errors="coerce")
-    frame["acceptanceDateTime"] = pd.to_datetime(acceptance_times, errors="coerce", utc=True)
+    frame["acceptanceDateTime"] = pd.to_datetime(
+        acceptance_times, errors="coerce", utc=True
+    )
     if "form" in frame:
         frame["is_event_form"] = frame["form"].isin(EVENT_FORMS)
     else:
@@ -50,9 +54,15 @@ def event_summary(filings: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
                 "Ticker": ticker,
                 "all_recent_filings": len(subset),
                 "event_form_filings": len(events),
-                "earliest_event_filing": events["filingDate"].min() if not events.empty else pd.NaT,
-                "latest_event_filing": events["filingDate"].max() if not events.empty else pd.NaT,
-                "missing_acceptance_timestamp": int(events["acceptanceDateTime"].isna().sum())
+                "earliest_event_filing": events["filingDate"].min()
+                if not events.empty
+                else pd.NaT,
+                "latest_event_filing": events["filingDate"].max()
+                if not events.empty
+                else pd.NaT,
+                "missing_acceptance_timestamp": int(
+                    events["acceptanceDateTime"].isna().sum()
+                )
                 if not events.empty
                 else 0,
             }
