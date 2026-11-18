@@ -5,19 +5,19 @@ This project is a proof-of-concept machine-learning application for estimating t
 ## Project layout
 
 - `notebooks/`: reproducible data, feature, model, news, SEC, and robustness analyses. See [`notebooks/README.md`](notebooks/README.md).
-- `src/`: reusable GDELT, SEC EDGAR, and trading-calendar utilities.
+- `src/`: reusable GDELT, SEC EDGAR, trading-calendar, and signal-diagnostic utilities.
 - `results/report/`: report-ready tables.
 - `results/`: intermediate model, news, SEC, calibration, and audit outputs.
 - `data/raw/` and `data/processed/`: locally collected/generated data; excluded from Git because of size and credentials/privacy concerns.
 
 ## Main workflow
 
-1. Run `03_market_data_and_labels.ipynb` and `04_feature_engineering.ipynb`.
-2. Run `05_splits_and_baselines.ipynb` through `10_pooled_model_comparison.ipynb` for the primary model experiments.
-3. Run `19_final_model_audit.ipynb` and `20_probability_calibration.ipynb` for final checks.
-4. Use `21_feature_enhancement.ipynb` and `22_enhanced_feature_ablation.ipynb` only for the optional enhanced-feature robustness analysis.
-
-Historical news and official-event feasibility work is documented in notebooks `01–02` and `11–18`.
+1. Use `01_data_feasibility.ipynb` to inspect market/earnings/news sources and coverage.
+2. Run `02_market_data_and_features.ipynb` to build adjusted-close labels and the feature panel.
+3. Run `03_baselines_and_boosted_trees.ipynb` for the chronological baseline and tabular comparisons.
+4. Use `04_sequence_ensemble_and_pooled.ipynb` for the secondary model comparisons.
+5. Run `05_evaluation_and_diagnostics.ipynb` for calibration, uncertainty, audits, and signal diagnostics.
+6. Use `06_feature_extension_and_ablation.ipynb` for optional feature robustness tests; `07_news_analysis.ipynb` and `08_sec_analysis.ipynb` contain supplementary data-source analyses.
 
 ## Evaluation design
 

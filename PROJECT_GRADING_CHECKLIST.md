@@ -69,24 +69,10 @@ This checklist maps the current implementation to the Fall 2026 project rubric. 
 ## Current artifacts
 
 - `notebooks/01_data_feasibility.ipynb`
-- `notebooks/02_news_point_in_time_alignment.ipynb`
-- `notebooks/03_market_data_and_labels.ipynb`
-- `notebooks/04_feature_engineering.ipynb`
-- `notebooks/05_splits_and_baselines.ipynb`
-- `notebooks/06_logistic_and_boosted_trees.ipynb`
-- `notebooks/07_calibration_and_significance.ipynb`
-- `notebooks/08_lstm_baseline_comparison.ipynb`
-- `notebooks/09_ensemble_comparison.ipynb`
-- `notebooks/10_pooled_model_comparison.ipynb`
-- `notebooks/11_historical_news_and_sec_feasibility.ipynb`
-- `notebooks/12_cross_year_gdelt_analysis.ipynb`
-- `notebooks/13_gdelt_false_positive_review.ipynb`
-- `notebooks/14_sec_point_in_time_alignment.ipynb`
-- `notebooks/15_news_matched_date_feature_table.ipynb`
-- `notebooks/16_representative_gdelt_coverage.ipynb`
-- `notebooks/17_news_ablation_exploratory.ipynb`
-- `notebooks/18_sec_event_ablation.ipynb`
-- `notebooks/19_final_model_audit.ipynb`
-- `notebooks/20_probability_calibration.ipynb`
-- `notebooks/21_feature_enhancement.ipynb`
-- `notebooks/22_enhanced_feature_ablation.ipynb`
+- `notebooks/02_market_data_and_features.ipynb`
+- `notebooks/03_baselines_and_boosted_trees.ipynb`
+- `notebooks/04_sequence_ensemble_and_pooled.ipynb`
+- `notebooks/05_evaluation_and_diagnostics.ipynb`
+- `notebooks/06_feature_extension_and_ablation.ipynb`
+- `notebooks/07_news_analysis.ipynb`
+- `notebooks/08_sec_analysis.ipynb`

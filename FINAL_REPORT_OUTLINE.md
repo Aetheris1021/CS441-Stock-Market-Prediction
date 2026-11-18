@@ -36,7 +36,8 @@ Each model outputs `P(y(s,t)=1)` between 0 and 1. Inputs are causal features ava
 - F2: F1 plus SPY, QQQ, TLT, and VIX context.
 - F3: F2 plus point-in-time earnings events.
 - F4: F3 plus GDELT news aggregates, evaluated only on representative matched dates as an exploratory ablation.
-- F5: F3 with strict earnings timing, gap/ATR/abnormal-volume/rolling-beta features, and XLK/SOXX sector context; evaluated as a robustness ablation.
+- F5: F3 with strict earnings timing, gap/ATR/abnormal-volume/rolling-beta features, XLK/SOXX sector context, and selected drawdown, downside-risk, distribution, volume-momentum, relative-return, and correlation features; evaluated as a robustness ablation.
+- F6: F5 plus IWM, HYG, and 10-year Treasury-yield regime features; evaluated as a final market-regime robustness ablation.
 
 ### Training and selection
 
@@ -83,7 +84,7 @@ The current models do not show a stable improvement over the constant-probabilit
 
 The best individual ticker result among the primary per-ticker XGBoost models is AAPL with F1 XGBoost, with test log loss about 0.6775 and accuracy about 0.5727. This is not sufficient evidence of a general advantage.
 
-Additional analyses include per-ticker results, volatility-regime summaries, validation-fitted probability calibration, a matched-date GDELT news ablation, a SEC official-event robustness ablation, and an enhanced-feature ablation. The enhanced feature set did not consistently improve validation, so F3 remains primary. These analyses do not establish a reliable predictive edge.
+Additional analyses include per-ticker results, volatility-regime summaries, validation-fitted probability calibration, a matched-date GDELT news ablation, a SEC official-event robustness ablation, and an enhanced-feature ablation. The enhanced feature set produces only a small validation improvement for XGBoost and no test improvement, so F3 remains primary. These analyses do not establish a reliable predictive edge.
 
 ### Statistical analysis
 

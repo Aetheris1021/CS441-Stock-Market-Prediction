@@ -1,8 +1,0 @@
-check,passed,detail
-enhanced_row_count_matches_base,True,12735 vs 12735
-enhanced_unique_ticker_dates,True,0
-unrealized_final_rows_excluded_from_ablation,True,3
-ablation_test_cutoff,True,2026-11-16
-earnings_report_time_values_recognized,True,"post-market,pre-market"
-sector_input_rows_match_targets,True,"XLK=4245, SOXX=4245"
-enhanced_sector_missingness_below_1pct,True,0.2167%
