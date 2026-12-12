@@ -19,13 +19,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 
-from evaluation_splits import assign_chronological_splits, read_session_dates
+from evaluation_splits import (
+    TRAIN_END, VALIDATION_END, TEST_START, TEST_CUTOFF,
+    assign_chronological_splits, read_session_dates,
+)
 
 TARGET_TICKERS = ["AAPL", "MSFT", "NVDA"]
-TRAIN_END = pd.Timestamp("2023-12-31")
-VALIDATION_END = pd.Timestamp("2025-12-31")
-TEST_START = pd.Timestamp("2026-01-01")
-TEST_CUTOFF = pd.Timestamp("2026-11-16")
 
 TECHNICAL_FEATURES = [
     "return_1d",

@@ -1,5 +1,4 @@
 Feature Set,Model,Ticker,Split,Rows,log_loss,brier_score,accuracy,f1,roc_auc
-F4_add_news_feasibility_only,not_evaluated,all,insufficient_matched_news_sample,12,,,,,
 F1_technical,logistic_regression,AAPL,validation,501,0.7015771196078676,0.2541315878959827,0.5029940119760479,0.5801011804384486,0.46772379667116515
 F1_technical,logistic_regression,AAPL,test,220,0.6948753419250304,0.25085219299151373,0.5,0.4954128440366973,0.5192546583850932
 F1_technical,xgboost,AAPL,validation,501,0.7035106285865764,0.25508526521880026,0.5049900199600799,0.5947712418300654,0.4880631064841591

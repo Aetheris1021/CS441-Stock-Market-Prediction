@@ -13,7 +13,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import Pipeline
 
-from evaluation_splits import assign_chronological_splits, read_session_dates
+from result_replay import bootstrap_table
 from signal_diagnostics import (
     EARNINGS_FEATURES,
     TARGET_TICKERS,
@@ -215,351 +215,20 @@ def run_joint_date_block_bootstrap(
         project_root / "results" / "analysis" / "model_predictions.csv",
         parse_dates=["Date"],
     )
-    predictions = predictions[
-        predictions["Feature Set"].isin(
-            [
-                "F1_technical",
-                "F2_technical_market",
-                "F3_technical_market_earnings",
-            ]
-        )
-    ].copy()
-    predictions["predicted_probability"] = predictions[
-        "predicted_probability"
-    ].clip(1e-6, 1 - 1e-6)
-    predictions["baseline_probability"] = predictions["baseline_probability"].clip(
-        1e-6, 1 - 1e-6
+    predictions = predictions.rename(columns={
+        "split": "Split", "target_up_next_session": "y_true"
+    })
+    result = bootstrap_table(
+        predictions, joint=True, block_sessions=block_sessions,
+        repetitions=repetitions, seed=seed,
     )
-    y = predictions["target_up_next_session"].to_numpy()
-    p = predictions["predicted_probability"].to_numpy()
-    p0 = predictions["baseline_probability"].to_numpy()
-    predictions["loss_difference"] = -(
-        y * np.log(p)
-        + (1 - y) * np.log(1 - p)
-        - y * np.log(p0)
-        - (1 - y) * np.log(1 - p0)
-    )
-
-    rng = np.random.default_rng(seed)
-    rows: list[dict[str, object]] = []
-    group_columns = ["Feature Set", "Model", "split"]
-    for keys, group in predictions.groupby(group_columns, sort=True):
-        daily = group.groupby("Date").agg(
-            mean_loss_difference=("loss_difference", "mean"),
-            tickers=("Ticker", "nunique"),
-        )
-        if not daily["tickers"].eq(len(TARGET_TICKERS)).all():
-            raise ValueError(f"Incomplete ticker dates in bootstrap group {keys}.")
-        values = daily["mean_loss_difference"].to_numpy()
-        n_dates = len(values)
-        if n_dates < block_sessions:
-            raise ValueError(
-                f"Too few dates for {block_sessions}-session blocks: {keys}."
-            )
-        blocks_per_sample = int(np.ceil(n_dates / block_sessions))
-        max_start = n_dates - block_sessions
-        bootstrap_means = np.empty(repetitions)
-        for index in range(repetitions):
-            starts = rng.integers(0, max_start + 1, size=blocks_per_sample)
-            sampled = np.concatenate(
-                [values[start : start + block_sessions] for start in starts]
-            )[:n_dates]
-            bootstrap_means[index] = sampled.mean()
-        feature_set, model_name, split = keys
-        rows.append(
-            {
-                "Feature Set": feature_set,
-                "Model": model_name,
-                "Split": split,
-                "mean_log_loss_difference_vs_baseline": float(values.mean()),
-                "bootstrap_ci_low": float(np.quantile(bootstrap_means, 0.025)),
-                "bootstrap_ci_high": float(np.quantile(bootstrap_means, 0.975)),
-                "unique_dates": n_dates,
-                "tickers_per_date": len(TARGET_TICKERS),
-                "block_sessions": block_sessions,
-                "repetitions": repetitions,
-            }
-        )
-
-    result = pd.DataFrame(rows)
+    result = result[[
+        "Feature Set", "Model", "Split", "mean_log_loss_difference_vs_baseline",
+        "bootstrap_ci_low", "bootstrap_ci_high", "unique_dates", "tickers_per_date",
+        "block_sessions", "repetitions",
+    ]]
     output_dir.mkdir(parents=True, exist_ok=True)
     result.to_csv(output_dir / "joint_date_block_bootstrap.csv", index=False)
-    return result
-
-
-def run_validation_reproduction_audit(
-    project_root: Path, output_dir: Path
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Refit the original split and compare validation-only saved predictions."""
-    panel = pd.read_csv(
-        project_root / "data" / "processed" / "feature_panel.csv",
-        parse_dates=["Date"],
-    )
-    panel = panel[panel["Ticker"].isin(TARGET_TICKERS)].copy()
-    panel["target_up_next_session"] = pd.to_numeric(
-        panel["target_up_next_session"], errors="coerce"
-    )
-    panel = panel.dropna(subset=["target_up_next_session"]).copy()
-    panel["target_up_next_session"] = panel["target_up_next_session"].astype(int)
-    panel = assign_chronological_splits(panel, read_session_dates(project_root))
-    feature_sets = _feature_sets(panel)
-
-    saved = pd.read_csv(
-        project_root / "results" / "analysis" / "model_predictions.csv",
-        parse_dates=["Date"],
-    )
-    saved = saved.loc[saved["split"].eq("validation")].copy()
-    saved = saved[
-        saved["Feature Set"].isin(feature_sets)
-        & saved["Model"].isin(["logistic_regression", "xgboost"])
-    ].copy()
-
-    current_frames: list[pd.DataFrame] = []
-    for ticker in TARGET_TICKERS:
-        ticker_panel = panel[panel["Ticker"].eq(ticker)]
-        train = ticker_panel[ticker_panel["split"].eq("train")]
-        current_validation = ticker_panel[ticker_panel["split"].eq("validation")]
-        for feature_set, columns in feature_sets.items():
-            for model_name, factory in (
-                ("logistic_regression", make_logistic),
-                ("xgboost", _make_primary_xgboost),
-            ):
-                model = factory()
-                model.fit(train[columns], train["target_up_next_session"])
-                probability = model.predict_proba(current_validation[columns])[:, 1]
-                current_frames.append(
-                    pd.DataFrame(
-                        {
-                            "Date": current_validation["Date"].to_numpy(),
-                            "Ticker": ticker,
-                            "Feature Set": feature_set,
-                            "Model": model_name,
-                            "target_up_next_session": current_validation[
-                                "target_up_next_session"
-                            ].to_numpy(),
-                            "current_probability": probability,
-                        }
-                    )
-                )
-
-    current = pd.concat(current_frames, ignore_index=True)
-    keys = ["Date", "Ticker", "Feature Set", "Model"]
-    saved = saved[
-        keys + ["target_up_next_session", "predicted_probability"]
-    ]
-    saved["predicted_probability"] = saved["predicted_probability"].clip(
-        1e-6, 1 - 1e-6
-    )
-    comparison = current.merge(
-        saved,
-        on=keys,
-        how="outer",
-        suffixes=("_current", "_saved"),
-        indicator=True,
-        validate="one_to_one",
-    )
-    comparison["absolute_probability_difference"] = (
-        comparison["current_probability"] - comparison["predicted_probability"]
-    ).abs()
-    comparison["target_matches"] = comparison[
-        "target_up_next_session_current"
-    ].eq(comparison["target_up_next_session_saved"])
-
-    rows: list[dict[str, object]] = []
-    for (feature_set, model_name), group in comparison.groupby(
-        ["Feature Set", "Model"], sort=True
-    ):
-        matched = group[group["_merge"].eq("both")]
-        rows.append(
-            {
-                "Feature Set": feature_set,
-                "Model": model_name,
-                "current_rows": int(group["current_probability"].notna().sum()),
-                "saved_validation_rows": int(
-                    group["predicted_probability"].notna().sum()
-                ),
-                "matched_rows": len(matched),
-                "current_only_rows": int(group["_merge"].eq("left_only").sum()),
-                "saved_only_rows": int(group["_merge"].eq("right_only").sum()),
-                "target_mismatches": int((~matched["target_matches"]).sum()),
-                "saved_log_loss": float(
-                    log_loss(
-                        matched["target_up_next_session_saved"],
-                        matched["predicted_probability"],
-                        labels=[0, 1],
-                    )
-                ),
-                "current_log_loss": float(
-                    log_loss(
-                        matched["target_up_next_session_current"],
-                        matched["current_probability"],
-                        labels=[0, 1],
-                    )
-                ),
-                "mean_abs_probability_difference": float(
-                    matched["absolute_probability_difference"].mean()
-                ),
-                "max_abs_probability_difference": float(
-                    matched["absolute_probability_difference"].max()
-                ),
-            }
-        )
-
-    audit = pd.DataFrame(rows)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    current.to_csv(
-        output_dir / "current_environment_validation_refit_predictions.csv",
-        index=False,
-    )
-    audit.to_csv(output_dir / "validation_reproduction_audit.csv", index=False)
-    return audit, current
-
-
-def run_xgboost_repeatability_audit(
-    project_root: Path,
-    output_dir: Path,
-    repetitions: int = 5,
-) -> pd.DataFrame:
-    """Repeat fixed-split XGBoost fits and compare only validation predictions."""
-    panel = pd.read_csv(
-        project_root / "data" / "processed" / "feature_panel.csv",
-        parse_dates=["Date"],
-    )
-    panel = panel[panel["Ticker"].isin(TARGET_TICKERS)].copy()
-    panel["target_up_next_session"] = pd.to_numeric(
-        panel["target_up_next_session"], errors="coerce"
-    )
-    panel = panel.dropna(subset=["target_up_next_session"]).copy()
-    panel["target_up_next_session"] = panel["target_up_next_session"].astype(int)
-    panel = assign_chronological_splits(panel, read_session_dates(project_root))
-    feature_sets = _feature_sets(panel)
-
-    saved = pd.read_csv(
-        project_root / "results" / "analysis" / "model_predictions.csv",
-        parse_dates=["Date"],
-    )
-    saved = saved.loc[saved["split"].eq("validation")].copy()
-    saved = saved[
-        saved["Model"].eq("xgboost") & saved["Feature Set"].isin(feature_sets)
-    ].copy()
-
-    rows: list[dict[str, object]] = []
-    first_run_predictions: list[pd.DataFrame] = []
-    for feature_set, columns in feature_sets.items():
-        for ticker in TARGET_TICKERS:
-            ticker_panel = panel[panel["Ticker"].eq(ticker)]
-            train = ticker_panel[ticker_panel["split"].eq("train")]
-            validation = ticker_panel[
-                ticker_panel["split"].eq("validation")
-            ].sort_values("Date")
-            archived = saved[
-                saved["Ticker"].eq(ticker)
-                & saved["Feature Set"].eq(feature_set)
-            ].sort_values("Date")
-            current_dates = validation["Date"].reset_index(drop=True)
-            archived_dates = archived["Date"].reset_index(drop=True)
-            dates_match = current_dates.equals(archived_dates)
-            labels_match = (
-                dates_match
-                and validation["target_up_next_session"]
-                .reset_index(drop=True)
-                .equals(archived["target_up_next_session"].reset_index(drop=True))
-            )
-            if not dates_match or not labels_match:
-                raise ValueError(
-                    f"Validation rows or labels differ for {feature_set}/{ticker}."
-                )
-            archived_probability = archived["predicted_probability"].to_numpy()
-            archived_log_loss = float(
-                log_loss(
-                    archived["target_up_next_session"],
-                    archived_probability,
-                    labels=[0, 1],
-                )
-            )
-            first_probability: np.ndarray | None = None
-
-            for repeat in range(1, repetitions + 1):
-                model = _make_primary_xgboost()
-                model.fit(train[columns], train["target_up_next_session"])
-                probability = model.predict_proba(validation[columns])[:, 1]
-                if first_probability is None:
-                    first_probability = probability.copy()
-                    first_run_predictions.append(
-                        pd.DataFrame(
-                            {
-                                "Date": current_dates,
-                                "Ticker": ticker,
-                                "Feature Set": feature_set,
-                                "Model": "xgboost",
-                                "target_up_next_session": validation[
-                                    "target_up_next_session"
-                                ].to_numpy(),
-                                "predicted_probability": probability,
-                            }
-                        )
-                    )
-                rows.append(
-                    {
-                        "Feature Set": feature_set,
-                        "Ticker": ticker,
-                        "repeat": repeat,
-                        "train_rows": len(train),
-                        "validation_rows": len(validation),
-                        "dates_match_archived": dates_match,
-                        "labels_match_archived": labels_match,
-                        "log_loss": float(
-                            log_loss(
-                                validation["target_up_next_session"],
-                                probability,
-                                labels=[0, 1],
-                            )
-                        ),
-                        "max_abs_diff_vs_repeat_1": float(
-                            np.max(np.abs(probability - first_probability))
-                        ),
-                        "mean_abs_diff_vs_archived": float(
-                            np.mean(np.abs(probability - archived_probability))
-                        ),
-                        "max_abs_diff_vs_archived": float(
-                            np.max(np.abs(probability - archived_probability))
-                        ),
-                        "archived_log_loss": archived_log_loss,
-                    }
-                )
-
-    result = pd.DataFrame(rows)
-    first_predictions = pd.concat(first_run_predictions, ignore_index=True)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    result.to_csv(output_dir / "xgboost_reproducibility_runs.csv", index=False)
-    first_predictions.to_csv(
-        output_dir / "xgboost_repeat_1_validation_predictions.csv", index=False
-    )
-    model = _make_primary_xgboost()
-    metadata = {
-        "generated_at_utc": datetime.now(UTC).isoformat(),
-        "python_version": sys.version.split()[0],
-        "package_versions": {
-            package: importlib.metadata.version(package)
-            for package in ["numpy", "pandas", "scikit-learn", "xgboost"]
-        },
-        "feature_panel_sha256": hashlib.sha256(
-            (project_root / "data" / "processed" / "feature_panel.csv").read_bytes()
-        ).hexdigest(),
-        "model_parameters": model.named_steps["model"].get_params(),
-        "training_rows_date_cutoff": pd.Timestamp("2023-12-31").date().isoformat(),
-        "validation_date_range": [
-            pd.Timestamp("2024-01-01").date().isoformat(),
-            pd.Timestamp("2025-12-31").date().isoformat(),
-        ],
-        "repetitions_per_ticker_feature_set": repetitions,
-        "ticker_count": len(TARGET_TICKERS),
-        "feature_set_count": len(feature_sets),
-        "held_out_2026_test_refit_or_scored": False,
-    }
-    (output_dir / "xgboost_reproducibility_metadata.json").write_text(
-        json.dumps(metadata, indent=2, default=str) + "\n"
-    )
     return result
 
 
@@ -569,12 +238,6 @@ def run_robustness_analyses(project_root: Path) -> dict[str, pd.DataFrame]:
         project_root, output_dir
     )
     bootstrap = run_joint_date_block_bootstrap(project_root, output_dir)
-    reproduction_audit, current_validation_predictions = (
-        run_validation_reproduction_audit(project_root, output_dir)
-    )
-    xgboost_repeatability = run_xgboost_repeatability_audit(
-        project_root, output_dir
-    )
     panel_path = project_root / "data" / "processed" / "feature_panel.csv"
     metadata = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
@@ -607,18 +270,6 @@ def run_robustness_analyses(project_root: Path) -> dict[str, pd.DataFrame]:
             "next-session outcome must be realized by the training cutoff"
         ),
         "held_out_2026_test_used_for_walk_forward": False,
-        "validation_reproduction_audit": {
-            "saved_predictions_filtered_to": "validation only",
-            "refit_train_cutoff": "2023-12-31",
-            "validation_range": ["2024-01-01", "2025-12-31"],
-            "test_model_refit": False,
-            "archived_writer": (
-                "commit 4a01370, pre-merge notebook, cell 4"
-            ),
-            "archived_writer_config_matches_current_primary_pipeline": True,
-            "archived_notebook_execution_metadata_recorded": False,
-            "archived_xgboost_runtime_version_recorded": False,
-        },
         "bootstrap": {
             "source": "existing results/analysis/model_predictions.csv",
             "jointly_resampled_tickers": TARGET_TICKERS,
@@ -635,7 +286,4 @@ def run_robustness_analyses(project_root: Path) -> dict[str, pd.DataFrame]:
         "walk_forward_predictions": predictions,
         "walk_forward_summary": summary,
         "joint_date_block_bootstrap": bootstrap,
-        "validation_reproduction_audit": reproduction_audit,
-        "current_validation_predictions": current_validation_predictions,
-        "xgboost_repeatability": xgboost_repeatability,
     }

@@ -1,5 +1,15 @@
-# Direct packages used by the fixed primary XGBoost reproduction.
+# Observed Python 3.12 environment; reuse an existing environment when possible.
+# Results replay uses NumPy, pandas, scikit-learn and Matplotlib.
 numpy==2.5.4
 pandas==3.1.1
 scikit-learn==1.9.1
+matplotlib==3.11.2
+# Model fitting and source acquisition / interactive notebooks:
 xgboost==3.4.1
+torch==2.15.0
+requests==2.34.2
+python-dotenv==1.2.4
+ipython==9.18.1
+ipykernel==7.4.0
+jupyterlab==4.6.6
+nbformat==5.11.1

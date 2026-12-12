@@ -46,19 +46,6 @@
   ],
   "walk_forward_train_label_purge": "next-session outcome must be realized by the training cutoff",
   "held_out_2026_test_used_for_walk_forward": false,
-  "validation_reproduction_audit": {
-    "saved_predictions_filtered_to": "validation only",
-    "refit_train_cutoff": "2023-12-31",
-    "validation_range": [
-      "2024-01-01",
-      "2025-12-31"
-    ],
-    "test_model_refit": false,
-    "archived_writer": "commit 4a01370, pre-merge notebook, cell 4",
-    "archived_writer_config_matches_current_primary_pipeline": true,
-    "archived_notebook_execution_metadata_recorded": false,
-    "archived_xgboost_runtime_version_recorded": false
-  },
   "bootstrap": {
     "source": "existing results/analysis/model_predictions.csv",
     "jointly_resampled_tickers": [

@@ -75,8 +75,10 @@ def normalize_url(value: object) -> str | None:
 
 
 def read_snapshots(input_dir: Path) -> pd.DataFrame:
+    """Read a snapshot archive or one directory of archives."""
+    archives = [input_dir] if input_dir.is_file() else sorted(input_dir.glob("*.gkg.csv.zip"))
     frames = []
-    for archive in sorted(input_dir.glob("*.gkg.csv.zip")):
+    for archive in archives:
         timestamp = archive.name.split(".", 1)[0]
         with zipfile.ZipFile(archive) as zf, zf.open(zf.namelist()[0]) as source:
             frame = pd.read_csv(
@@ -87,7 +89,9 @@ def read_snapshots(input_dir: Path) -> pd.DataFrame:
                 dtype=str,
                 encoding="utf-8",
                 encoding_errors="replace",
-                on_bad_lines="skip",
+                # Keep the frozen row-selection behavior, but expose malformed
+                # records in parser warnings instead of silently discarding them.
+                on_bad_lines="warn",
             )
         frame["Snapshot"] = timestamp
         frame["DocumentNormalized"] = frame["DocumentIdentifier"].map(normalize_url)
@@ -274,25 +278,6 @@ def write_results(frame: pd.DataFrame, output_dir: Path) -> None:
         .reset_index(name="rows")
     )
     overlap_summary.to_csv(output_dir / "company_overlap_patterns.csv", index=False)
-
-    report = [
-        "# GDELT Feasibility Analysis",
-        "",
-        f"- Input records: {len(frame):,}",
-        f"- Exact unique documents: {frame['DocumentIdentifier'].nunique():,}",
-        f"- Normalized unique documents: {frame['DocumentNormalized'].nunique():,}",
-        f"- Tone parse failures: {int(frame['Tone'].isna().sum()):,}",
-        "- Primary company field: `Organizations`; `V2Organizations` is included as a sensitivity check.",
-        "- Tone is the first numeric component of `V2Tone` and represents general article tone.",
-        "",
-        "Generated tables:",
-        "- `snapshot_summary.csv`",
-        "- `normalized_duplicate_documents.csv`",
-        "- `company_coverage_tone.csv`",
-        "- `company_overlap_patterns.csv`",
-        "- `matched_articles_review.csv`",
-    ]
-    (output_dir / "README.md").write_text("\n".join(report) + "\n", encoding="utf-8")
 
 
 def main() -> None:

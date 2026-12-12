@@ -127,7 +127,5 @@
     "scikit-learn": "1.9.1",
     "xgboost": "3.4.1"
   },
-  "test_usage": "Scored with the frozen model configuration for reporting; not used for tuning or model selection.",
-  "legacy_xgboost_predictions": "results/robustness/legacy_xgboost_predictions.csv",
-  "pre_earnings_boundary_fix_predictions": "results/robustness/pre_earnings_calendar_boundary_fix_model_predictions.csv"
+  "test_usage": "Scored with the frozen model configuration for reporting; not used for tuning or model selection."
 }

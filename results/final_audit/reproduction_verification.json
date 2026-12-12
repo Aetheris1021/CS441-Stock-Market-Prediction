@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-12",
+  "method": "Execute retained notebook cells and shared analysis functions in an isolated checkout-equivalent copy with frozen source inputs; compare saved predictions by date/ticker/model/feature set/split; no canonical output writes.",
+  "environment": {
+    "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "device": "cpu",
+    "torch_threads": 6,
+    "torch_interop_threads": 12,
+    "deterministic_algorithms": false,
+    "versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "torch": "2.15.0"
+    }
+  },
+  "comparison_tolerance_set_before_run": 1e-07,
+  "data": {
+    "original_raw_files_hash_unchanged": 111,
+    "gdelt_archives_parsed": 93,
+    "selected_archives": 84,
+    "selected_records": 185826,
+    "first_observed_matches": 1587,
+    "eligible_matches": 1155,
+    "primary_max_abs_difference": 3.84e-13,
+    "sequence_input_max_abs_difference": 2.1582735598713043e-13,
+    "enhanced_builder": {
+      "status": "unavailable",
+      "history_inspected": [
+        "c4c9fec:notebooks/21_feature_enhancement.ipynb",
+        "70590c4:notebooks/21_feature_enhancement.ipynb"
+      ],
+      "unrecorded_steps": [
+        "rolling_drawdown_20d",
+        "distance_from_52w_high",
+        "downside_volatility_20d",
+        "return_skew_20d",
+        "return_kurtosis_20d",
+        "volume_momentum_5d_20d",
+        "regime_* features for HYG/IWM/TNX",
+        "relative_spy_return_1d",
+        "relative_sector_return_1d",
+        "rolling_corr_spy_60d"
+      ],
+      "decision": "Keep frozen enhanced input; do not infer formulas or replace existing values."
+    }
+  },
+  "stages": [
+    {
+      "stage": "primary_tabular",
+      "completed": true,
+      "seconds": 2.082,
+      "predictions": {
+        "model_predictions.csv": {
+          "rows": 12978,
+          "missing": 0,
+          "extra": 0,
+          "label_mismatches": 0,
+          "status": "NUMERICALLY REPRODUCED",
+          "max_abs_probability": 2.1645019110394514e-11
+        }
+      },
+      "max_abs_metric": 6.851186284961841e-13
+    },
+    {
+      "stage": "sequence_pooled_ensemble",
+      "completed": true,
+      "seconds": 7.574,
+      "predictions": {
+        "sequence_model_predictions.csv": {
+          "rows": 4326,
+          "missing": 0,
+          "extra": 0,
+          "label_mismatches": 0,
+          "status": "EXACTLY REPRODUCED",
+          "max_abs_probability": 0.0
+        }
+      },
+      "max_abs_metric": 1.5543122344752192e-15
+    },
+    {
+      "stage": "calibration_regimes",
+      "completed": true,
+      "seconds": 0.127,
+      "predictions": {
+        "calibrated_test_predictions.csv": {
+          "rows": 1320,
+          "missing": 0,
+          "extra": 0,
+          "label_mismatches": 0,
+          "status": "NUMERICALLY REPRODUCED",
+          "max_abs_probability": 1.5898393712632242e-13
+        }
+      },
+      "max_abs_metric": 8.659739592076221e-15
+    },
+    {
+      "stage": "walk_forward",
+      "completed": true,
+      "seconds": 3.014,
+      "predictions": {
+        "walk_forward_validation_predictions.csv": {
+          "rows": 42147,
+          "missing": 0,
+          "extra": 0,
+          "label_mismatches": 0,
+          "status": "NUMERICALLY REPRODUCED",
+          "max_abs_probability": 2.1645019110394514e-11
+        }
+      },
+      "max_abs_metric": 2.887690087050032e-13
+    },
+    {
+      "stage": "joint_bootstrap",
+      "completed": true,
+      "seconds": 0.486
+    },
+    {
+      "stage": "enhanced_frozen_panel",
+      "completed": true,
+      "seconds": 1.621,
+      "predictions": {
+        "enhanced_ablation_predictions.csv": {
+          "rows": 12978,
+          "missing": 0,
+          "extra": 0,
+          "label_mismatches": 0,
+          "status": "EXACTLY REPRODUCED",
+          "max_abs_probability": 0.0
+        }
+      },
+      "max_abs_metric": 0.0
+    },
+    {
+      "stage": "news_ablation",
+      "completed": true,
+      "seconds": 0.17,
+      "predictions": {
+        "news_ablation_predictions.csv": {
+          "rows": 44,
+          "missing": 0,
+          "extra": 0,
+          "label_mismatches": 0,
+          "status": "NUMERICALLY REPRODUCED",
+          "max_abs_probability": 4.6629367034256575e-15
+        }
+      },
+      "max_abs_metric": 4.884981308350689e-15
+    },
+    {
+      "stage": "sec_ablation",
+      "completed": true,
+      "seconds": 0.908,
+      "predictions": {
+        "sec_ablation_predictions.csv": {
+          "rows": 8652,
+          "missing": 0,
+          "extra": 0,
+          "label_mismatches": 0,
+          "status": "NUMERICALLY REPRODUCED",
+          "max_abs_probability": 7.693845560652335e-13
+        }
+      },
+      "max_abs_metric": 2.453592884421596e-14
+    }
+  ],
+  "limits": [
+    "Historical pooled/diagnostic row probabilities were not retained, so source metrics rather than row probabilities were compared.",
+    "Enhanced models use the supplied frozen enhanced feature panel; full later feature-construction code was not preserved.",
+    "Fresh vendor acquisition and a new dependency installation were not performed."
+  ]
+}
